@@ -701,7 +701,7 @@ $('kasopen').onclick=e=>{casino(true);if(!e.detail)$('snurra').focus()};
 $('kback').onclick=e=>{casino(false);if(!e.detail)$('kasopen').focus()};
 setInterval(()=>{const was=cas.spins;spinsLeft();if(was!==cas.spins&&!$('kasino').hidden)casinoView()},1000);
 /* topplista: gemensam databas i Firebase, tom adress = avstängd */
-const DB='';
+const DB='https://domherren-d932a-default-rtdb.europe-west1.firebasedatabase.app';
 const topp={id:Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>(v%36).toString(36)).join(''),namn:'',basta:0,skickat:'',...load('topp',{})};
 save('topp',topp);
 let rader=[],toppfel='',synkar=false,igen=false;
