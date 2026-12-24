@@ -127,6 +127,26 @@ body:has(.kblad:not([hidden])) #snd{visibility:hidden}
 #radda{width:100%;min-height:52px;margin-bottom:8px;padding:4px 14px 0;border-radius:26px;background:#f6cf2f;font-size:18px;font-weight:800;line-height:1.1}
 #radda small{display:block;font-size:13px;font-weight:600}
 #radda[hidden]{display:none}
+#raddning{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:0;padding:20px 24px;overflow-y:auto;background:rgba(40,12,20,.86);color:#fffaf3;text-align:center;animation:tona .25s}
+#raddning[hidden]{display:none}
+#raddning>*{flex:none}
+#raddning.vantar button{pointer-events:none}
+#raddning h2{margin:0;font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1;color:#ffd75e}
+#fara{width:min(270px,64vw,38vh);height:auto;margin:6px 0 2px}
+#raddning p{margin:0}
+#lock{max-width:330px;font-size:21px;font-weight:800;line-height:1.25}
+#strack{position:relative;width:min(330px,100%);height:18px;margin:36px 0 4px;border-radius:9px;background:rgba(255,250,243,.22)}
+#strack i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:#ffd75e;animation:vax .9s .3s cubic-bezier(.2,.8,.3,1) both}
+#strack span{position:absolute;bottom:22px;transform:translateX(-50%);font-size:15px;font-weight:800;line-height:1;white-space:nowrap}
+#strack span:last-child{left:auto;right:0;transform:none;color:#ffd75e}
+#kopradda{position:relative;width:min(350px,100%);min-height:76px;margin-top:22px;padding:6px 16px 0;border-radius:38px;background:#f6cf2f;color:#3a1420;font-size:26px;font-weight:800;line-height:1.1;box-shadow:0 0 0 5px #fffaf3;animation:puls 1.1s infinite}
+#kopradda small{display:block;font-size:15px;font-weight:600}
+#far{margin-top:16px!important;font-size:16px;line-height:1.4}
+#nejtack{min-height:48px;margin-top:8px;padding:4px 24px 0;border-radius:24px;background:none;color:#fffaf3;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+@keyframes puls{50%{transform:scale(1.045);box-shadow:0 0 0 9px #fffaf3}}
+@keyframes tona{from{opacity:0}}
+@keyframes vax{from{width:0}}
+@media(prefers-reduced-motion:reduce){#raddning,#raddning *{animation:none!important}}
 #radda:disabled{background:#f6ded3;color:#6d4a50;cursor:default}
 #panel{position:fixed;inset:0;margin:auto;width:min(440px,100%);display:flex;flex-direction:column;padding-top:62px;text-align:center;overflow-y:auto;touch-action:pan-y;color:var(--himmel,#3a1420);pointer-events:none}
 #panel button,#ark{pointer-events:auto}
@@ -150,7 +170,7 @@ body:has(.kblad:not([hidden])) #snd{visibility:hidden}
 #pall .jag b{color:var(--red)}
 #pall .tom{opacity:.75}
 #ark{position:relative;margin-top:-16px;padding:20px 20px max(18px,env(safe-area-inset-bottom));border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--snow);color:#3a1420}
-body:has(:is(#panel,#shop,#topplista):not([hidden])) #hud{visibility:hidden}
+body:has(:is(#panel,#shop,#topplista,#raddning):not([hidden])) #hud{visibility:hidden}
 body:has(#panel:not([hidden])) :is(#snd,#fusk){z-index:1}
 body:has(#panel:not([hidden])) #cheat{z-index:2}
 body:has(#panel:not([hidden])) #purse{top:18px;right:auto;left:50%;transform:translateX(-50%)}
@@ -207,6 +227,15 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
     <div id="fordel" role="group" aria-label="Köp till nästa runda"></div>
     <div id="pace" role="group" aria-label="Hastighet"></div>
   </div>
+</section>
+<section id="raddning" role="dialog" aria-labelledby="rdt" hidden>
+  <h2 id="rdt"></h2>
+  <canvas id="fara" width="540" height="460" aria-hidden="true"></canvas>
+  <p id="lock"></p>
+  <div id="strack" aria-hidden="true"><i></i><span></span><span></span></div>
+  <button id="kopradda"></button>
+  <p id="far"></p>
+  <button id="nejtack">Nej tack</button>
 </section>
 <section id="shop" aria-labelledby="sht" hidden>
   <div id="shophead"><canvas id="model" width="132" height="120" aria-hidden="true"></canvas><h2 id="sht">Butik</h2><p id="cash" class="mynt" aria-live="polite"></p></div>
@@ -419,6 +448,7 @@ const note=i=>440*2**(PENTA[Math.min(i,9)]/12);
 /* spelet */
 function tap(){
   if(!$('cheat').hidden)return cheatPanel(false);
+  if(radtid>0)return;
   if(!$('shop').hidden)return shop(false);
   if(!$('kasino').hidden)return tryck();
   if(!$('topplista').hidden)return board(false);
@@ -462,7 +492,7 @@ function fall(why,slut){
   const b=G.b;b.st='fall';b.vx*=-.25;b.vy=-120;G.mode='dead';deadAt=clock;if(!calm)shake=9;
   tone(300,.45,'triangle',.18,70);
   for(let i=0;i<14;i++)parts.push({x:b.x,y:b.y,vx:rnd(-160,160),vy:rnd(-200,40),t:0,c:BIRDS[pick].belly,r:rnd(2,4)});
-  const old=best,rec=!G.cheat&&G.score>old;if(rec){best=G.score;save('best',best)}
+  G.rekforut??=best;const old=best,rec=!G.cheat&&G.score>old;if(rec){best=G.score;save('best',best)}
   const won=BIRDS.filter(q=>q.at>old&&q.at<=best).pop();
   $('ttl').textContent=G.score+' poäng';
   $('msg').textContent=G.cheat?why+' Du fuskade, så rundan ger varken rekord eller mynt.':won?'Ny fågel: '+won.n+'!':rec?'Nytt rekord! Bästa flyt ×'+Math.max(1,G.top)+'.':
@@ -475,7 +505,7 @@ function fall(why,slut){
   $('go').textContent='Flyg igen';menu();
   if(!G.cheat&&!G.slow&&G.score>topp.basta){topp.basta=G.score;save('topp',topp)}
   sync();
-  setTimeout(()=>{if(G.mode==='dead')$('panel').hidden=false},420);
+  const g=G;setTimeout(()=>{if(G===g&&G.mode==='dead'){if(!slut&&kanradda())erbjud();else $('panel').hidden=false}},420);
 }
 function autopilot(){
   const b=G.b,n=node(G.cur+1);if(!n||G.turn<.35)return;
@@ -487,9 +517,44 @@ function ateruppta(){
   for(let i=0;i<22;i++)parts.push({x:G.b.x,y:n.y-n.r,vx:rnd(-170,170),vy:rnd(-200,40),t:0,c:i%2?'#fffaf3':'#f6cf2f',r:rnd(2,4.5)});
   [523,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.14,f,i*.08));
 }
+const kanradda=()=>{const p=RADDA[G.raddad||0];return G.mode==='dead'&&!G.cheat&&p&&G.score>=10&&money>=p?p:0};
+/* erbjudandet direkt när man dör. Går det ut finns knappen kvar i menyn. */
+let radtid=0,radsek=0;
+const RADTID=7;
+function erbjud(){
+  const p=kanradda(),mitt=G.slow?0:topp.basta,fram=G.slow||!topp.namn?null:rader.filter(q=>q.id!==topp.id&&q.poang>=G.score).pop(),rek=G.rekforut||0;
+  let mal,namn,text;
+  if(fram&&G.score>=mitt){mal=fram.poang+1;namn=fram.namn;text=mal-G.score===1?'Ett poäng till och du går om '+namn+'!':mal-G.score+' poäng till och du går om '+namn+'!'}
+  else if(G.score>rek){mal=0;text=fram||!rader.length||G.slow||!topp.namn?'Nytt rekord! Hur långt kan du ta det?':'Nytt rekord! Dryga ut ledningen'}
+  else{mal=rek+1;namn='Rekord';text=mal-G.score+' poäng till och du slår ditt rekord!'}
+  $('rdt').textContent=G.score+' poäng';$('lock').textContent=text;
+  const st=$('strack');st.hidden=!mal;st.style.display=mal?'':'none';
+  if(mal){const u=Math.max(4,Math.min(97,G.score/mal*100)),[i,a,b]=st.children;i.style.width=u+'%';a.textContent=u>72?'':'Du '+G.score;a.style.left=Math.max(12,u)+'%';b.textContent=namn+' '+(mal-1)}
+  $('kopradda').innerHTML='Rädda rundan<small>'+p+' mynt av dina '+tal(money)+'</small>';
+  $('far').textContent='Du får'+(G.flow>1?' behålla flyt ×'+G.flow+',':'')+' två nya studsar och en full klase.';
+  radtid=RADTID;radsek=RADTID;const e=$('raddning');e.hidden=false;e.className='vantar';e.scrollTop=0;
+  setTimeout(()=>{e.className=''},700); // den som trycker snabbt i spelet ska inte råka köpa
+  tone(196,.5,'triangle',.2,150);tone(247,.5,'triangle',.14,185);
+}
+function erbjudslut(){$('raddning').hidden=true;radtid=0;if(G.mode==='dead'){$('panel').hidden=false;menu()}}
+function radbild(dt){
+  radtid-=dt/PACE[pace][1];const s=Math.ceil(radtid),c=$('fara').getContext('2d'),u=Math.max(0,radtid/RADTID),t=calm?0:clock/PACE[pace][1];
+  if(s<radsek){radsek=s;if(s>0)tone(s<4?330:262,.09,'triangle',.12)}
+  if(radtid<=0)return erbjudslut();
+  c.clearRect(0,0,540,460);c.save();c.translate(270,232);c.lineCap='round';
+  c.fillStyle='rgba(255,250,243,.12)';c.beginPath();c.arc(0,0,200,0,TAU);c.fill();
+  c.lineWidth=20;c.strokeStyle='rgba(255,250,243,.22)';c.beginPath();c.arc(0,0,200,0,TAU);c.stroke();
+  c.strokeStyle=s<4?'#e0263c':'#ffd75e';c.beginPath();c.arc(0,0,200,-TAU/4,-TAU/4+TAU*u);c.stroke();
+  c.save();c.beginPath();c.arc(0,0,188,0,TAU);c.clip();
+  c.strokeStyle='rgba(255,250,243,.35)';c.lineWidth=7;for(let i=0;i<9;i++){const x0=-170+i*42,y0=((hash(i)*420-t*520)%440+440)%440-220;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y0+46+hash(i*3)*50);c.stroke()}
+  c.fillStyle='#fffaf3';c.beginPath();c.ellipse(0,196,230,56+Math.sin(t*3)*3,0,0,TAU);c.fill();c.restore();
+  c.save();c.translate(Math.sin(t*5)*10,-6+Math.sin(t*7)*8);c.rotate(.5+Math.sin(t*6)*.14);bird(c,0,0,1,0,pick,Math.sin(t*34)*1,6,wear);c.restore();
+  c.fillStyle='#3a1420';c.beginPath();c.arc(150,-150,46,0,TAU);c.fill();c.lineWidth=7;c.strokeStyle='#fffaf3';c.stroke();c.fillStyle='#fffaf3';c.font='800 52px Grandstander,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(s,150,-145);
+  c.restore();
+}
 function raddvy(){
   const p=RADDA[G.raddad||0],b=$('radda');b.hidden=G.mode!=='dead'||G.cheat||!p||G.score<10;if(b.hidden)return;
-  b.disabled=money<p;b.innerHTML='Rädda rundan för '+p+' mynt<small>'+(money<p?'Du har bara '+money:'Fortsätt på '+G.score+' poäng')+'</small>';
+  b.disabled=money<p;b.innerHTML='Rädda rundan för '+p+' mynt<small>'+(money<p?'Du har bara '+money:'Fortsätt på '+G.score+' poäng'+(G.flow>1?' med flyt ×'+G.flow:''))+'</small>';
 }
 function rescue(){const b=G.b;b.st='orbit';b.a=-Math.PI/2;b.trail=[];G.turn=0;G.flow=0;hud();tone(300,.2,'triangle',.12,520)}
 function step(dt){
@@ -646,7 +711,7 @@ function draw(){
   for(const f of flakes)dot(((f.x*W+Math.sin(clock*.7+f.r*9)*14)%W+W)%W,((f.y*H+clock*f.v-G.cam*.5)%H+H)%H,f.r,'#fffaf3');
   x.globalAlpha=1;
 }
-function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1000||0)*PACE[pace][1];last=ms;if(!$('kasino').hidden)return;if($('cheat').hidden||G.mode!=='play'){clock+=dt;step(dt)}draw()}
+function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1000||0)*PACE[pace][1];last=ms;if(!$('kasino').hidden)return;if($('cheat').hidden||G.mode!=='play'){clock+=dt;step(dt)}draw();if(radtid>0)radbild(dt)}
 
 /* meny */
 function menu(){
@@ -665,10 +730,12 @@ $('fordel').innerHTML=FORDEL.map(q=>`<button><canvas width="88" height="56"></ca
   if(i===2){motiv(c,'guld',32,30,1.15);motiv(c,'guld',56,30,1.15)}
   b.onclick=e=>{const k=FORDEL[i][0];vald[k]=!vald[k];audio();tone(vald[k]?784:392,.1);menu();if(e.detail)b.blur()};
 });
-$('radda').onclick=()=>{
-  const p=RADDA[G.raddad||0];if(G.mode!=='dead'||G.cheat||!p||money<p)return;
-  audio();money-=p;save('mynt',money);G.raddad=(G.raddad||0)+1;G.mode='play';$('panel').hidden=true;ateruppta();$('radda').hidden=true;$('radda').blur();
+$('radda').onclick=$('kopradda').onclick=()=>{
+  const p=kanradda(),flyt=G.flow;if(!p)return;
+  audio();money-=p;save('mynt',money);G.raddad=(G.raddad||0)+1;G.mode='play';$('panel').hidden=$('raddning').hidden=true;radtid=0;ateruppta();G.flow=flyt;G.wall+=2;hud();
+  pops.push({x:G.b.x,y:G.b.y-44,s:'Räddad!',t:-.6});$('radda').hidden=true;document.activeElement?.blur();
 };
+$('nejtack').onclick=erbjudslut;
 /* butik */
 let flik=0;
 function shop(open){$('shop').hidden=!open;$('panel').hidden=open;if(open){cheatPanel(false);$('shop').scrollTop=0;wares()}else menu()}
@@ -1136,7 +1203,7 @@ $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261224154529';
+const VER='20261224155558';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
@@ -1164,7 +1231,7 @@ $('snd').onclick=()=>{sound=!sound;save('sound',sound);snd();$('snd').blur();aud
 $('go').onclick=()=>{audio();if(G.mode!=='play')start()};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 addEventListener('pointerup',audio);
-addEventListener('keydown',e=>{if(e.code==='Escape'&&$('cheat').hidden&&!$('shop').hidden)return shop(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('kasino').hidden)return casino(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('topplista').hidden)return board(false);if(e.code==='Escape'&&!$('cheat').hidden)return cheatPanel(false);if(e.repeat||!['Space','Enter','ArrowUp'].includes(e.code)||e.target.closest?.('button,input'))return;e.preventDefault();tap()});
+addEventListener('keydown',e=>{if(e.code==='Escape'&&radtid>0)return erbjudslut();if(e.code==='Escape'&&$('cheat').hidden&&!$('shop').hidden)return shop(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('kasino').hidden)return casino(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('topplista').hidden)return board(false);if(e.code==='Escape'&&!$('cheat').hidden)return cheatPanel(false);if(e.repeat||!['Space','Enter','ArrowUp'].includes(e.code)||e.target.closest?.('button,input'))return;e.preventDefault();tap()});
 addEventListener('resize',size);
 function boot(d){size();fresh('start');if(d?.G?.mode==='play'){G=d.G;G.wall??=walls();G.earn??=0;hud();$('panel').hidden=true}menu();paces();snd();toppvy();sync();requestAnimationFrame(loop)}
 const hot=window.claude?.hot;
