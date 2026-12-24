@@ -42,11 +42,46 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #wares b{white-space:nowrap}
 #cheats small,#wares small{display:block;font-size:13px}
 #stop{width:100%;min-height:44px;margin-top:10px;padding-top:4px;border-radius:22px;background:var(--red);color:#fff;font-weight:800}
-#kasino{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe center;padding:68px max(16px,calc((100% - max(320px,min(820px,82vh)))/2)) 20px;background:#3a1420;color:#fffaf3;text-align:center;overflow-y:auto;touch-action:pan-y}
+#kasino{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:62px;background:#12343b;color:#3a1420;text-align:center;overflow-y:auto;touch-action:pan-y}
 #kasino>*{flex:none}
-#kasino button:focus-visible{outline-color:#f6cf2f}
-body:has(#kasino:not([hidden])) :is(#snd,#fusk){z-index:1}
-body:has(#kasino:not([hidden])) #cheat{z-index:2}
+#scen{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#kback{position:fixed;top:12px;left:12px;z-index:1;min-height:44px;padding:4px 14px 0;border-radius:22px;background:var(--snow);font-size:15px}
+#kcash{position:fixed;top:16px;left:50%;z-index:1;transform:translateX(-50%);padding:6px 14px 3px;border-radius:18px;background:var(--snow);font-weight:800}
+body:has(#kasino:not([hidden])) #snd{z-index:1}
+body:has(#kasino:not([hidden])) #fusk{visibility:hidden}
+#maskin{position:relative;width:max(280px,min(100%,430px,calc((100dvh - 376px)*1.3)));aspect-ratio:780/600;margin-top:auto;container-type:inline-size;cursor:pointer}
+#kst{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+#kasino #kmsg{position:absolute;left:12.7%;top:84.6%;width:72.8%;height:8.7%;margin:0;padding-top:.6cqw;white-space:nowrap;display:grid;place-items:center;color:#ffd75e;font-size:5.2cqw;font-weight:800;line-height:1.05}
+#bon,#dubbel{position:absolute;left:11%;top:47.6%;width:76.2%;height:33.6%;display:grid;gap:1.4cqw;padding:1.4cqw;border-radius:1.4cqw;background:#fff6ea;cursor:default}
+#bon{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dubbel{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bon button,#dubbel button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border-radius:3cqw;background:#ffe6b8;font-size:max(13px,3.7cqw);line-height:1.1}
+#bon canvas{width:86%;height:auto}
+#dubbel canvas{width:52%;height:auto}
+#bon button:disabled,#dubbel button:disabled{cursor:default}
+#bon .kvar,#dubbel .fel{opacity:.45}
+#bon .vald,#dubbel .ratt{background:#ffd75e}
+#kark{position:relative;width:min(440px,100%);margin:-9px 0 0;padding:18px 20px max(16px,env(safe-area-inset-bottom));border-radius:50% 50% 0 0/20px 20px 0 0;background:var(--snow)}
+#kasino:has(#kark)::after{content:"";position:fixed;inset:auto 0 0;height:12vh;background:var(--snow);z-index:0}
+#kark,#maskin{z-index:1}
+#insats{display:flex;justify-content:center;gap:14px}
+#insats button{display:grid;place-items:center;width:56px;height:56px;padding:4px 0 0;border-radius:50%;border:5px dashed #fffaf3;background:var(--b,#c8102e);color:#fffaf3;font-size:20px;font-weight:800;line-height:1;box-shadow:0 0 0 3px var(--b,#c8102e);transition:transform .15s}
+#insats button[aria-pressed=true]{transform:translateY(-4px) scale(1.08);box-shadow:0 0 0 3px var(--b),0 0 0 7px #f6cf2f}
+#insats button:disabled{opacity:.35;cursor:default}
+#spel{display:flex;gap:8px;margin-top:14px}
+#snurra,#auto,#dubbla{min-height:62px;padding:4px 14px 0;border-radius:31px;line-height:1.1}
+#snurra{flex:1;background:var(--red);color:#fff;font-size:25px;font-weight:800}
+#snurra small,#dubbla small,#auto small{display:block;font-size:14px;font-weight:600}
+#auto,#dubbla{flex:none;width:104px;background:#f6ded3;font-size:17px;font-weight:800}
+#dubbla{background:#f6cf2f}
+#auto[aria-pressed=true]{background:#3a1420;color:#fffaf3}
+#snurra:disabled,#auto:disabled{cursor:default;background:#ead3c8;color:#6d4a50}
+#vinst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.15;text-align:left}
+#vinst li{display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 6px 1px;border-radius:14px;background:#f6ded3}
+#vinst li.vann{background:#f6cf2f}
+#vinst canvas{width:32px;height:32px;flex:none}
+@media(max-width:350px){#vinst{font-size:13px}#vinst li{gap:4px;padding:3px 4px 1px}#vinst canvas{width:28px;height:28px}}
+#kasino #kvar{margin:8px 0 0;font-size:13px;line-height:1.35}
 #shop{position:fixed;left:50%;bottom:max(20px,5vh);transform:translateX(-50%);width:min(360px,calc(100% - 32px));background:var(--snow);color:#3a1420;border-radius:26px;padding:20px 20px 18px;text-align:center;max-height:calc(100% - 32px);overflow-y:auto;touch-action:pan-y}
 #panel{position:fixed;inset:0;margin:auto;width:min(440px,100%);display:flex;flex-direction:column;padding-top:62px;text-align:center;overflow-y:auto;touch-action:pan-y;color:var(--himmel,#3a1420);pointer-events:none}
 #panel button,#ark{pointer-events:auto}
@@ -75,32 +110,6 @@ body:has(#panel:not([hidden])) :is(#snd,#fusk){z-index:1}
 body:has(#panel:not([hidden])) #cheat{z-index:2}
 body:has(#panel:not([hidden])) #purse{top:18px;right:auto;left:50%;transform:translateX(-50%)}
 #panel[hidden],#shop[hidden],#kasino[hidden],#kasino [hidden]{display:none}
-#khead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
-#khead h2{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:#f6cf2f}
-#kcash{font-size:20px;font-weight:800}
-#rulle{display:block;width:100%;aspect-ratio:8/3;border-radius:20px;background:var(--red)}
-#bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;aspect-ratio:8/3;border-radius:20px;background:var(--red)}
-#bon button{padding:0;border-radius:14px;background:var(--snow);color:#3a1420;font-size:14px;line-height:1.2}
-#bon button:disabled{cursor:default}
-#bon .kvar{opacity:.6}
-#bon canvas{display:block;width:100%;max-width:64px;margin:0 auto}
-#kasino #kmsg{min-height:50px;display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1.2}
-#insats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#insats small{display:block;font-size:13px}
-#insats button{min-height:52px;padding:4px 0 0;border-radius:16px;background:#6a2d3d;font-size:15px;line-height:1.2}
-#insats button[aria-pressed=true]{background:#fffaf3;color:#3a1420}
-#insats button:disabled{cursor:default;background:#6a2d3d;color:#d3aba3}
-#spel{display:flex;gap:8px;margin-top:10px}
-#snurra,#auto,#kback{min-height:58px;padding:4px 14px 0;border-radius:29px;background:#f6cf2f;color:#3a1420;font-size:22px;font-weight:800}
-#snurra{flex:1}
-#auto{flex:none;width:112px;background:#6a2d3d;color:#fffaf3;font-size:17px}
-#auto[aria-pressed=true]{background:#fffaf3;color:#3a1420}
-#snurra:disabled,#auto:disabled{cursor:default;background:#6a2d3d;color:#d3aba3}
-#kback{min-height:46px;margin-top:14px;background:#6a2d3d;color:#fffaf3;font-size:17px;font-weight:600}
-#kasino #kvar{font-size:14px}
-#vinst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.2;text-align:left}
-#vinst li{display:flex;align-items:center;gap:8px}
-#vinst canvas{width:28px;height:28px;flex:none}
 #shophead{display:flex;align-items:center;justify-content:center;gap:12px}
 #shophead canvas{width:66px;height:60px;flex:none}
 #shop h2{margin:0;font-size:32px;font-weight:800;line-height:1.05;color:var(--red);text-align:left}
@@ -177,15 +186,21 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
   <button id="toppback">Tillbaka</button>
 </section>
 <section id="kasino" aria-labelledby="kst" hidden>
-  <div id="khead"><h2 id="kst">Kasino</h2><span id="kcash" class="mynt"></span></div>
-  <canvas id="rulle" width="640" height="240" aria-hidden="true"></canvas>
-  <div id="bon" role="group" aria-label="Fågelbon" hidden></div>
-  <p id="kmsg" aria-live="polite">Tre lika ger storvinst.</p>
-  <div id="insats" role="group" aria-label="Insats"></div>
-  <div id="spel"><button id="snurra">Snurra</button><button id="auto" aria-pressed="false">Auto</button></div>
-  <p id="kvar"></p>
-  <ul id="vinst" aria-label="Vinster för tre lika"></ul>
+  <canvas id="scen" aria-hidden="true"></canvas>
   <button id="kback">Tillbaka</button>
+  <span id="kcash" class="mynt"></span>
+  <h2 id="kst">Kasino</h2>
+  <div id="maskin">
+    <div id="bon" role="group" aria-label="Fågelbon" hidden></div>
+    <div id="dubbel" role="group" aria-label="Gissa fågel" hidden></div>
+    <p id="kmsg" aria-live="polite"></p>
+  </div>
+  <div id="kark">
+    <div id="insats" role="group" aria-label="Insats per snurr"></div>
+    <div id="spel"><button id="snurra">Snurra</button><button id="dubbla" hidden></button><button id="auto" aria-pressed="false">Auto</button></div>
+    <ul id="vinst" aria-label="Vinster för tre lika"></ul>
+    <p id="kvar"></p>
+  </div>
 </section>
 <section id="cheat" aria-labelledby="cht" hidden>
   <h2 id="cht">Fusk</h2>
@@ -534,7 +549,7 @@ function draw(){
   for(const f of flakes)dot(((f.x*W+Math.sin(clock*.7+f.r*9)*14)%W+W)%W,((f.y*H+clock*f.v-G.cam*.5)%H+H)%H,f.r,'#fffaf3');
   x.globalAlpha=1;
 }
-function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1000||0)*PACE[pace][1];last=ms;if($('cheat').hidden||G.mode!=='play'){clock+=dt;step(dt)}draw()}
+function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1000||0)*PACE[pace][1];last=ms;if(!$('kasino').hidden)return;if($('cheat').hidden||G.mode!=='play'){clock+=dt;step(dt)}draw()}
 
 /* meny */
 function menu(){
@@ -577,159 +592,308 @@ function wares(){
 });
 $('shopen').onclick=e=>{shop(true);if(!e.detail)$('back').focus()};
 $('back').onclick=e=>{shop(false);if(!e.detail)$('shopen').focus()};
-/* kasino: bara spelets egna mynt */
-const FULL=10,REFILL=3e5,MAXTRA=5,BETS=[1,3,10,50],COST=10; // gratis snurr upp till 10, en var femte minut, sedan mynt
-const cas={spins:FULL,at:Date.now(),extra:0,bet:1,raid:null,...load('kasino',{})};
+/* kasino: bara spelets egna mynt. Ger i snitt tillbaka ungefär det man satsar. */
+const FULL=10,REFILL=3e5,MAXTRA=5,BETS=[1,3,10,50],COST=10,DUBTAK=5000; // gratis snurr upp till 10, en var femte minut, sedan mynt
+const cas={spins:FULL,at:Date.now(),extra:0,bet:1,raid:null,pott:0,...load('kasino',{})};
 const keep=()=>save('kasino',cas);
 const price=b=>Math.max(0,b-cas.spins)*COST; // gratissnurr används först, resten betalas med mynt
 const studsOrd=n=>n+(n>1?' studsar':' studs');
+const pott=b=>100*b+cas.pott; // växer med ett mynt per snurr tills norrskenet kommer
 // namn, chans för tre lika, vinst vid insats b
 const SYM=[
   ['Guld',.1,b=>10*b+' mynt'],
-  ['Påse',.06,b=>25*b+' mynt'],
-  ['Bär',.06,b=>5*b+' snurr'],
+  ['Påse',.05,b=>25*b+' mynt'],
+  ['Bär',.05,b=>5*b+' snurr'],
   ['Björk',.05,b=>'+'+studsOrd(Math.min(MAXTRA,b))],
-  ['Skata',.07,()=>'plundra bon'],
-  ['Norrsken',.01,b=>100*b+' mynt']];
+  ['Skata',.06,()=>'Välj bon'],
+  ['Norrsken',.01,b=>'Potten']];
 const MAGPIE={belly:'#ffffff',cap:'#1d1518',back:'#2c5f8a',cheek:'#1d1518'};
 const any=()=>Math.floor(Math.random()*SYM.length);
-const reels=[[4,0,2],[1,5,3],[2,1,4]].map(s=>({s,p:1,d:0,done:true}));
-let auto=false,nextSpin=0,spinning=false,live=false,t0=0,stake=1,glow=false,bits=[],tick=0;
+const reels=[[1,5,2],[3,4,5],[4,0,1]].map(s=>({s,p:1,v:0,d:0,done:true}));
+let auto=false,nextSpin=0,spinning=false,live=false,t0=0,stake=1,vinnare=-1,fest=0,bits=[],tick=0,shown=0,raknar=0,dub=0,dubSvar=null,bgk=null,husk=null;
 function fill(){
   const now=Date.now();cas.at=Math.min(cas.at,now);
   if(cas.spins<FULL){const n=Math.floor((now-cas.at)/REFILL);if(!n)return;cas.spins=Math.min(FULL,cas.spins+n);cas.at+=n*REFILL}
   if(cas.spins>=FULL)cas.at=now;
   keep();
 }
+/* symbolerna, ritade i en ruta på ungefär 40 x 40 */
 function sym(c,i,px,py,s){
-  if(i===4)return bird(c,px,py,1,0,MAGPIE,.1,s);
+  if(i===4)return bird(c,px-1*s,py+1*s,1,0,MAGPIE,.1,s*.92);
   c.save();c.translate(px,py);c.scale(s,s);
-  const el=(a,b,w,h,f)=>{c.fillStyle=f;c.beginPath();c.ellipse(a,b,w,h,0,0,TAU);c.fill()};
-  const coin=(a,b,r,k)=>{el(a,b,r,r,k[0]);el(a,b,r*.84,r*.84,k[1]);el(a,b,r*.42,r*.42,k[2])},gold=['#a86a10','#f6cf2f','#fff3b0'];
-  if(i===0)coin(0,0,16,gold);
+  const el=(a,b,w,h,f,v=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(a,b,w,h,v,0,TAU);c.fill()};
+  const star=(a,b,r,f,n=5,q=.45)=>{c.fillStyle=f;c.beginPath();for(let j=0;j<n*2;j++){const u=j*TAU/n/2-TAU/4,m=j%2?r*q:r;c.lineTo(a+Math.cos(u)*m,b+Math.sin(u)*m)}c.fill()};
+  const coin=(a,b,r,k)=>{el(a,b+r*.09,r,r,k[0]);el(a,b,r*.93,r*.93,k[1]);c.strokeStyle=k[0];c.lineWidth=r*.07;c.beginPath();c.arc(a,b,r*.72,0,TAU);c.stroke();star(a,b,r*.5,k[2]);el(a-r*.52,b-r*.5,r*.12,r*.2,'#ffffff',.8)};
+  const gold=['#a86a10','#f6cf2f','#fff3b0'],blad=(a,b,v)=>{el(a,b,7,3.2,'#2f7d4f',v);c.strokeStyle='#1d5a37';c.lineWidth=.8;c.beginPath();c.moveTo(a-Math.cos(v)*6,b-Math.sin(v)*6);c.lineTo(a+Math.cos(v)*6,b+Math.sin(v)*6);c.stroke()};
+  if(i===0)coin(0,0,18,gold);
   if(i===1){
-    c.fillStyle='#8a5a34';c.beginPath();c.moveTo(-5,-9);c.quadraticCurveTo(-21,6,-14,16);c.quadraticCurveTo(0,20,14,16);c.quadraticCurveTo(21,6,5,-9);c.fill();
-    c.beginPath();c.moveTo(-4,-9);c.lineTo(-9,-18);c.lineTo(0,-15);c.lineTo(9,-18);c.lineTo(4,-9);c.fill();
-    c.fillStyle='#c8102e';c.fillRect(-6.5,-11,13,3.6);coin(0,6,7.5,gold);
+    coin(-11,14,6.5,gold);
+    c.fillStyle='#6f4423';c.beginPath();c.moveTo(-5,-8);c.bezierCurveTo(-24,4,-20,19,0,19);c.bezierCurveTo(20,19,24,4,5,-8);c.fill();
+    c.fillStyle='#96633a';c.beginPath();c.moveTo(-5,-8);c.bezierCurveTo(-21,4,-18,16,-2,16);c.bezierCurveTo(12,16,16,4,4,-8);c.fill();
+    c.fillStyle='#96633a';c.beginPath();c.moveTo(-5,-9);c.quadraticCurveTo(-13,-17,-9,-19);c.quadraticCurveTo(-4,-15,0,-19);c.quadraticCurveTo(4,-15,9,-19);c.quadraticCurveTo(13,-17,5,-9);c.fill();
+    c.strokeStyle='#c8102e';c.lineWidth=3.4;c.lineCap='round';c.beginPath();c.moveTo(-6,-8.5);c.lineTo(6,-8.5);c.moveTo(5,-8);c.lineTo(11,-3);c.stroke();
+    coin(0,5,7,gold);coin(12,15,5.5,gold);
   }
-  if(i===2){for(const[a,b]of CL){el(a,b-1,7.5,7.5,'#8f0a20');el(a-.8,b-2,6.4,6.4,'#d8152f');el(a-2.6,b-4,1.8,1.8,'#ffb3a8')}}
+  if(i===2){
+    c.strokeStyle='#4a2c2c';c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(0,-8);c.quadraticCurveTo(1,-15,6,-19);c.stroke();
+    blad(-10,-13,.5);blad(11,-12,-.5);
+    for(const[a,b]of CL){el(a,b+1,7.5,7.5,'#8f0a20');el(a-.6,b,6.6,6.6,'#d8152f');el(a-2.4,b-2.2,1.9,1.5,'#ffc4bb',-.6)}
+  }
   if(i===3){
-    c.fillStyle='#fbf4ea';c.strokeStyle='#4a2c2c';c.lineWidth=2;c.beginPath();c.rect(-10,-17,20,34);c.fill();c.stroke();
-    [[-5,-10,5],[5,-3,4],[-4,4,5],[4,11,5]].forEach(([a,b,w])=>el(a,b,w,1.8,'#2b2026'));
+    blad(13,-13,-.9);blad(17,-6,.1);
+    c.save();c.rotate(-.42);
+    c.fillStyle='#d9cdbd';c.beginPath();c.roundRect(-18,-8,34,19,8);c.fill();
+    c.fillStyle='#fffaf0';c.beginPath();c.roundRect(-18,-9,34,16,8);c.fill();
+    [[-6,-5,4,1.3],[4,-1,5,1.5],[-4,4,3.5,1.2],[9,-6,2.5,1]].forEach(([a,b,w,h])=>el(a,b,w,h,'#2b2026'));
+    el(-14,.6,6,9.4,'#b98a5c');el(-14,.6,4.8,7.8,'#ecd2ad');c.strokeStyle='#b98a5c';c.lineWidth=.9;for(const q of[1.2,2.8]){c.beginPath();c.ellipse(-14,.6,q*1.1,q*1.8,0,0,TAU);c.stroke()}
+    c.restore();
   }
-  if(i===5){coin(0,0,16,KIND[3].c);[[-16,-11],[17,-7],[9,16]].forEach(([a,b])=>{c.fillStyle='#0b4a45';c.beginPath();for(let j=0;j<8;j++){const u=j*TAU/8,m=j%2?1.6:5;c.lineTo(a+Math.cos(u)*m,b+Math.sin(u)*m)}c.fill()})}
+  if(i===5){
+    coin(0,1,16.5,KIND[3].c);
+    [[-17,-12,6],[17,-9,5],[13,15,4]].forEach(([a,b,r])=>star(a,b,r,'#0b8f74',4,.3));
+  }
   c.restore();
 }
-function drawReels(){
-  const c=$('rulle').getContext('2d');c.clearRect(0,0,640,240);
+/* huset: ritas en gång per storlek, 780 x 580 */
+const WX=[99,297,495],WY=300,WW=172,WH=182;
+function byggHus(k){
+  const o=document.createElement('canvas');o.width=780*k;o.height=600*k;const c=o.getContext('2d');c.scale(k,k);c.lineCap=c.lineJoin='round';
+  const box=(a,b,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,w,h,r);c.fill()};
+  // skorsten
+  box(548,112,54,90,2,'#75504a');c.strokeStyle='#5b3a36';c.lineWidth=3;for(const y of[132,150,168]){c.beginPath();c.moveTo(549,y);c.lineTo(601,y);c.stroke()}
+  box(541,100,68,18,9,'#fffaf3');
+  // vägg
+  c.save();c.beginPath();c.moveTo(60,270);c.lineTo(383,84);c.lineTo(706,270);c.lineTo(706,600);c.lineTo(60,600);c.closePath();c.fillStyle='#a8282b';c.fill();c.clip();
+  c.fillStyle='#8d1f24';for(let a=60;a<706;a+=27)c.fillRect(a,60,3.5,560);
+  c.fillStyle='#6f151b';c.beginPath();c.moveTo(60,270);c.lineTo(383,84);c.lineTo(706,270);c.lineTo(706,306);c.lineTo(383,120);c.lineTo(60,306);c.fill(); // skugga under taket
+  c.fillStyle='#fff6ea';c.fillRect(60,250,17,360);c.fillRect(689,250,17,360);c.restore();
+  // fönster
+  for(const a of WX){box(a-12,WY-12,WW+24,WH+24,6,'#d9c3ae');box(a-12,WY-14,WW+24,WH+22,6,'#fff6ea');box(a,WY,WW,WH,4,'#ffedc9')}
+  for(const a of WX){c.fillStyle='#fffaf3';c.beginPath();c.moveTo(a-18,WY+WH+14);c.quadraticCurveTo(a+20,WY+WH-4,a+60,WY+WH+4);c.quadraticCurveTo(a+120,WY+WH-6,a+WW+18,WY+WH+14);c.closePath();c.fill()}
+  // skyltar
+  box(273,162,220,68,16,'#fff6ea');box(280,169,206,54,11,'#3a1420');
+  box(196,240,374,40,12,'#3a1420');
+  box(91,499,584,66,16,'#fff6ea');box(98,506,570,52,11,'#3a1420');
+  // tak med snö
+  const tak=(w,dy,f)=>{c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(26,290+dy);c.lineTo(383,84+dy);c.lineTo(740,290+dy);c.stroke()};
+  tak(30,0,'#3b2a2c');tak(24,-19,'#dbe6e4');tak(24,-23,'#fffaf3');
+  c.fillStyle='#fffaf3';for(let i=0;i<9;i++)for(const d of[-1,1]){const q=i/8.4,a=383+d*(20+q*332),b=84+(20+q*332)*.577-12;c.beginPath();c.ellipse(a,b,19,10+hash(i+d)*7,d*.52,0,TAU);c.fill()}
+  c.fillStyle='#e4f3f4';for(let i=0;i<7;i++)for(const d of[-1,1]){const q=.12+i*.14,a=383+d*q*357,b=84+q*357*.577+13,l=12+hash(i*3+d)*20;c.beginPath();c.moveTo(a-4,b);c.lineTo(a+4,b);c.lineTo(a,b+l);c.fill()}
+  // text
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffd75e';c.font='800 44px Grandstander,sans-serif';c.fillText('Kasino',383,200);
+  // spakens fäste
+  box(700,404,26,58,9,'#3b2a2c');
+  return o;
+}
+function byggBakgrund(w,h,k){
+  const o=document.createElement('canvas');o.width=w;o.height=h;const c=o.getContext('2d');
+  c.fillStyle='#12343b';c.fillRect(0,0,w,h);c.fillStyle='#fffaf3';
+  for(let i=0;i<70;i++){c.globalAlpha=.25+hash(i*5)*.6;c.beginPath();c.arc(hash(i)*w,hash(i*2.3)*h*.6,k*(1+hash(i*9)*1.6),0,TAU);c.fill()}c.globalAlpha=1;
+  const trad=(px,py,q,f,sn)=>{for(let i=0;i<3;i++){const t=py-q+i*q*.26,b=q*(.17+i*.09),y=t+q*.46;c.fillStyle=f;c.beginPath();c.moveTo(px,t);c.lineTo(px+b,y);c.lineTo(px-b,y);c.fill();c.fillStyle=sn;c.beginPath();c.moveTo(px,t);c.lineTo(px+b*.42,t+q*.19);c.lineTo(px+b*.1,t+q*.15);c.lineTo(px-b*.42,t+q*.19);c.fill()}};
+  for(const[y,q,f,sn,g]of[[.5,170,'#1b454c','#3b6a70',70],[.66,250,'#0d2a30','#2c5258',104]])for(let a=-1;a*g*k<w+g*k;a++)trad((a+hash(a*3+q)*.6)*g*k,h*y+hash(a+q)*30*k,q*k*(.75+hash(a*7+q)*.5),f,sn);
+  c.fillStyle='#0d2a30';c.fillRect(0,h*.66,w,h);
+  return o;
+}
+const WAVE=(a,t,i)=>Math.sin(a*.006+t*.5+i*2)*26+Math.sin(a*.013-t*.35+i)*15;
+function scen(ms){
+  if($('kasino').hidden){live=false;return}
+  requestAnimationFrame(scen);
+  const T=calm?0:ms/1000,d=Math.min(2,devicePixelRatio||1),v=$('scen'),c=v.getContext('2d'),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);
+  if(v.width!==w||v.height!==h){v.width=w;v.height=h;bgk=null}
+  const m=$('maskin').getBoundingClientRect(),k=m.width*d/780;
+  if(!bgk)bgk=byggBakgrund(w,h,d);
+  if(!husk||Math.abs(husk.k-k)>.001){husk=byggHus(k);husk.k=k}
+  rulla(ms);
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(bgk,0,0);
+  // norrsken, starkare vid storvinst
+  const kraft=fest>2?1:0;
+  ['#3fe0a0','#35b8c4','#a45be0'].forEach((f,i)=>{c.strokeStyle=f;for(let q=0;q<3;q++){c.globalAlpha=(.06+kraft*.12)*(1-q*.22);c.lineWidth=(26+q*30)*d;c.beginPath();for(let a=-20;a<=innerWidth+20;a+=20)c.lineTo(a*d,(70+i*36+WAVE(a,T,i)-q*12)*d);c.stroke()}});c.globalAlpha=1;
+  c.setTransform(k,0,0,k,m.left*d,m.top*d);
+  // rök
+  if(!calm)for(let i=0;i<5;i++){const q=(T*.16+i/5)%1;c.globalAlpha=.32*(1-q);c.fillStyle='#fffaf3';c.beginPath();c.arc(575+Math.sin(q*5+i)*14+q*26,96-q*92,9+q*20,0,TAU);c.fill()}c.globalAlpha=1;
+  // skatan på taket
+  const glad=fest>0&&!calm,hopp=glad?Math.abs(Math.sin(T*9))*22:calm?0:Math.abs(Math.sin(T*1.4))*2,lut=spinning?.18:0;
+  c.save();c.translate(383,38-hopp);bird(c,0,0,1,lut,MAGPIE,glad?Math.sin(T*26)*.9:.1,1.75);
+  c.translate(21,-24);c.rotate(lut+.08);c.fillStyle='#2b2026';c.beginPath();c.roundRect(-20,-4,40,6,3);c.fill();c.beginPath();c.roundRect(-13,-27,26,25,3);c.fill();c.fillStyle='#c8102e';c.fillRect(-13,-11,26,6);c.restore();
+  c.drawImage(husk,0,0,780,600);
+  hjul(c,T);
+  // lampor längs taket
+  for(let i=0;i<10;i++)for(const s of[-1,1]){
+    const q=.07+i*.098,a=383+s*q*357,b=84+q*357*.577+1,n=i+(s>0?1:0),on=calm||fest>0?(calm||Math.floor(T*8+n)%2):spinning?Math.floor(T*14-i)%3===0:Math.floor(T*2.2-i)%4!==0;
+    if(on){c.globalAlpha=.28;c.fillStyle='#ffd75e';c.beginPath();c.arc(a,b,15,0,TAU);c.fill();c.globalAlpha=1}
+    c.fillStyle=on?'#ffe48a':'#7c5a2c';c.beginPath();c.arc(a,b,7,0,TAU);c.fill();
+  }
+  // potten
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#3fe0a0';c.font='800 24px Grandstander,sans-serif';c.fillText('Norrskenspotten: '+pott(cas.bet)+' mynt',383,262,356);
+  // spaken
+  const e=spinning?Math.min(1,(ms-t0)/500):1,drag=calm?0:Math.sin(Math.PI*e),kx=713+34*(1-drag*.25),ky=334+drag*190;
+  c.strokeStyle='#cdd9d8';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(713,433);c.lineTo(kx,ky);c.stroke();
+  c.fillStyle='#8f0a20';c.beginPath();c.arc(kx,ky+2,19,0,TAU);c.fill();c.fillStyle='#e0263c';c.beginPath();c.arc(kx,ky,17,0,TAU);c.fill();c.fillStyle='#ffb3a8';c.beginPath();c.arc(kx-6,ky-6,4.5,0,TAU);c.fill();
+  // mynt som sprutar
+  for(const b of bits){b.t+=.016;if(b.t<0)continue;b.vy+=.55;b.x+=b.vx;b.y+=b.vy;b.a+=b.w;c.save();c.translate(b.x,b.y);if(b.i===0||b.i===5)c.scale(Math.max(.15,Math.abs(Math.cos(b.a))),1);else c.rotate(b.a*.4);sym(c,b.i,0,0,b.s);c.restore()}
+  bits=bits.filter(b=>b.y<900&&b.t<4);
+  fest=Math.max(0,fest-.016);
+  // saldot räknar sig fram
+  if(shown!==money){const q=money-shown;shown=calm||Math.abs(q)<1?money:shown+Math.sign(q)*Math.max(1,Math.abs(q)*.09);if(Math.abs(money-shown)<1)shown=money;$('kcash').textContent=Math.round(shown);if(q>0&&ms-raknar>70){raknar=ms;tone(1500,.04,'sine',.03)}}
+}
+function hjul(c,T){
+  if(!$('bon').hidden||!$('dubbel').hidden)return;
   reels.forEach((r,i)=>{
-    const l=14+i*208;c.save();c.beginPath();c.rect(l,14,196,212);c.fillStyle='#fffaf3';c.fill();c.clip();
-    for(let j=Math.max(0,Math.floor(r.p)-1);j<=Math.min(r.s.length-1,Math.floor(r.p)+2);j++)sym(c,r.s[j],l+98,120+(r.p-j)*150,3);
-    if(glow){c.strokeStyle='#f6cf2f';c.lineWidth=16;c.strokeRect(l,14,196,212)}
+    const l=WX[i];c.save();c.beginPath();c.rect(l,WY,WW,WH);c.clip();
+    c.fillStyle='#fff6e3';c.fillRect(l,WY,WW,WH);
+    if(vinnare>=0){c.fillStyle='#ffd75e';c.globalAlpha=calm?.6:.45+.35*Math.sin(T*9);c.fillRect(l,WY,WW,WH);c.globalAlpha=1;
+      if(!calm){c.save();c.translate(l+WW/2,WY+WH/2);c.rotate(T*.6);c.fillStyle='#fff3b0';for(let j=0;j<10;j++){c.rotate(TAU/10);c.beginPath();c.moveTo(0,0);c.lineTo(-22,-190);c.lineTo(22,-190);c.fill()}c.restore()}}
+    const fart=Math.min(1,r.v*2.2),pop=vinnare>=0&&!calm?1+.09*Math.sin(T*9):1;
+    for(let j=Math.max(0,Math.floor(r.p)-1);j<=Math.min(r.s.length-1,Math.floor(r.p)+2);j++){
+      const y=WY+WH/2+(r.p-j)*158;
+      if(fart>.25){c.globalAlpha=.28;for(const q of[-34,-17,17,34])sym(c,r.s[j],l+WW/2,y+q*fart,3.3);c.globalAlpha=.55}
+      sym(c,r.s[j],l+WW/2,y,3.3*(vinnare>=0&&Math.abs(r.p-j)<.1?pop:1));c.globalAlpha=1;
+    }
+    const g=c.createLinearGradient(0,WY,0,WY+WH);g.addColorStop(0,'rgba(58,20,32,.5)');g.addColorStop(.2,'rgba(58,20,32,0)');g.addColorStop(.8,'rgba(58,20,32,0)');g.addColorStop(1,'rgba(58,20,32,.42)');c.fillStyle=g;c.fillRect(l,WY,WW,WH);
+    if(r.spann&&!r.done){c.strokeStyle='#ffd75e';c.lineWidth=14;c.globalAlpha=.6+.4*Math.sin(T*16);c.strokeRect(l,WY,WW,WH);c.globalAlpha=1}
     c.restore();
   });
-  for(const b of bits){c.globalAlpha=Math.max(0,1-b.t);sym(c,b.i,b.x,b.y,b.s)}c.globalAlpha=1;
 }
-function reelFrame(ms){
+function rulla(ms){
+  if(!spinning)return;
   const e=Math.max(0,ms-t0);
-  if(spinning)reels.forEach((r,i)=>{
+  reels.forEach((r,i)=>{
     if(r.done)return;
-    const u=r.d?Math.min(1,e/r.d):1,was=Math.floor(r.p);r.p=1+(r.s.length-3)*(1-(1-u)**3);
-    if(Math.floor(r.p)!==was&&ms-tick>55){tick=ms;tone(420+i*60,.03,'square',.03)}
-    if(u===1){r.done=true;tone(190+i*50,.12,'triangle',.2,120)}
+    const u=r.d?Math.min(1,e/r.d):1,was=r.p,n=r.s.length-3,z=1-u;
+    r.p=1+n*(1-z*z*z)+Math.sin(Math.min(1,Math.max(0,(u-.8)/.2))*Math.PI)*.13; // liten studs när hjulet stannar
+    r.v=Math.abs(r.p-was);
+    if(Math.floor(r.p)!==Math.floor(was)&&ms-tick>55){tick=ms;tone(r.spann?500+u*700:420+i*60,.03,'square',.03)}
+    if(u===1){r.done=true;r.p=1+n;r.v=0;tone(170+i*45,.14,'triangle',.24,100)}
   });
-  for(const b of bits){b.t+=.018;b.vy+=.5;b.x+=b.vx;b.y+=b.vy}bits=bits.filter(b=>b.t<1);
-  if(spinning&&reels.every(r=>r.done)){spinning=false;payout(reels.map(r=>r.s[r.s.length-2]))}
-  drawReels();
-  if(spinning||bits.length)requestAnimationFrame(reelFrame);else live=false;
+  if(reels.every(r=>r.done)){spinning=false;payout(reels.map(r=>r.s[r.s.length-2]))}
 }
 function roll(){
   let q=Math.random();const t=SYM.findIndex(s=>(q-=s[1])<0);if(t>=0)return[t,t,t];
   let r;do r=[any(),any(),any()];while(r[0]===r[1]&&r[1]===r[2]);return r;
 }
 const raiding=()=>cas.raid&&cas.raid.open.length<3;
+const saga=s=>{const e=$('kmsg');e.textContent=s;e.style.fontSize=Math.min(5.2,116/s.length)+'cqw'}; // långa rader får mindre text
 function queue(ms){clearTimeout(nextSpin);if(auto&&!raiding())nextSpin=setTimeout(()=>{if(auto)spin()},ms)}
 function spin(){
-  fill();if(spinning||raiding()||price(cas.bet)>money)return casinoView();
-  clearTimeout(nextSpin);audio();stake=cas.bet;const c=price(stake);cas.spins=Math.max(0,cas.spins-stake);cas.raid=null;keep();if(c)pay(-c);
-  const res=roll();spinning=true;glow=false;t0=performance.now();
-  reels.forEach((r,i)=>{r.s=[...r.s.slice(-3),...Array.from({length:12+i*7},any),res[i],any()];r.p=1;r.d=calm?0:600+i*300;r.done=false});
-  $('kmsg').textContent='Snurrar …';casinoView();
-  if(!live){live=true;requestAnimationFrame(reelFrame)}
+  fill();if(spinning||raiding()||dubSvar||price(cas.bet)>money)return casinoView();
+  clearTimeout(nextSpin);audio();stake=cas.bet;const c=price(stake);cas.spins=Math.max(0,cas.spins-stake);cas.pott+=stake;cas.raid=null;dub=0;$('dubbel').hidden=true;keep();if(c)pay(-c);
+  const res=roll(),spann=res[0]===res[1]&&!calm;spinning=true;vinnare=-1;fest=0;t0=performance.now();
+  reels.forEach((r,i)=>{r.spann=spann&&i===2;r.s=[...r.s.slice(-3),...Array.from({length:11+i*7+(r.spann?8:0)},any),res[i],any()];r.p=1;r.d=calm?0:650+i*320+(r.spann?900:0);r.done=false});
+  tone(220,.25,'triangle',.14,440);saga('Snurrar …');casinoView();igang();
 }
+function igang(){if(!live&&!$('kasino').hidden){live=true;requestAnimationFrame(scen)}}
 function pay(n){money+=n;save('mynt',money);purse()}
+function spruta(i,n){if(calm)return;for(let j=0;j<n;j++)bits.push({i,x:rnd(120,650),y:rnd(330,470),vx:rnd(-6,6),vy:rnd(-19,-8),s:rnd(.7,1.25),a:rnd(0,6),w:rnd(.1,.35),t:-rnd(0,n/70)})}
 function payout(r){
-  const t=r[0]===r[1]&&r[1]===r[2]?r[0]:-1,b=stake;let s;
+  const t=r[0]===r[1]&&r[1]===r[2]?r[0]:-1,b=stake;let s,vunnet=0;
   if(t<0){
-    const n=r.reduce((a,v)=>a+(v===0?1:v===1?2:0),0)*b;
-    if(n){pay(n);tone(1180,.16,'sine',.12,1760)}
-    s=n?'+'+n+' mynt':'Ingen vinst den här gången.';
+    vunnet=r.reduce((a,v)=>a+(v===0?1:v===1?2:0),0)*b;
+    if(vunnet){pay(vunnet);tone(1180,.16,'sine',.12,1760);spruta(0,2+Math.min(4,vunnet))}
+    s=vunnet?'+'+vunnet+' mynt':'Ingen vinst den här gången';
   }else{
-    glow=true;
-    if(t===0||t===1||t===5){const n=[10,25,0,0,0,100][t]*b;pay(n);s=(t===5?'Jackpott! +':'Tre lika! +')+n+' mynt'}
-    if(t===2){cas.spins+=5*b;s='+'+5*b+' snurr'}
+    vinnare=t;fest=t===5?7:t===1?3:1.8;
+    if(t===0||t===1)vunnet=[10,25][t]*b;
+    if(t===5){vunnet=pott(b);cas.pott=0}
+    if(vunnet){pay(vunnet);s=(t===5?'Norrskenspotten! +':t===1?'Storvinst! +':'Tre guld! +')+vunnet+' mynt'}
+    if(t===2){cas.spins+=5*b;s='Tre bär! +'+5*b+' snurr'}
     if(t===3){
       const n=Math.min(b,MAXTRA-cas.extra),m=15*(b-n);cas.extra+=n;if(m)pay(m);
-      s=n?'+'+studsOrd(n)+' till nästa runda'+(m?' och '+m+' mynt':''):'Fullt med studsar, +'+m+' mynt';
+      s=n?'+'+studsOrd(n)+' nästa runda'+(m?' och '+m+' mynt':''):'Fullt med studsar, +'+m+' mynt';
     }
     if(t===4){
       const v=[20,10,5,0];for(let i=3;i;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}
-      cas.raid={v:v.map(q=>q*b),open:[]};s='Skatorna plundrar! Välj tre bon.';
+      cas.raid={v:v.map(q=>q*b),open:[]};s='Skatorna plundrar! Välj tre bon';
     }
     (t===5?KIND[3].notes:[659,831,988,1319]).forEach((f,i)=>tone(f,.25,'triangle',.14,f,i*.08));
-    if(!calm&&t!==4)for(let i=0;i<(t===5?40:16);i++)bits.push({i:t,x:rnd(60,580),y:rnd(120,220),vx:rnd(-4,4),vy:rnd(-14,-5),s:rnd(.7,1.4),t:rnd(-.2,.2)});
+    if(t===5)KIND[3].notes.forEach((f,i)=>tone(f*2,.3,'sine',.1,f*2,.7+i*.09));
+    spruta(t===4||t===1?0:t,t===5?110:t===1?46:t===4?10:22);
     keep();
   }
-  $('kmsg').textContent=s;casinoView();queue(t<0?600:1500);
+  keep();dub=vunnet&&vunnet<=DUBTAK&&t!==5?vunnet:0;
+  saga(s);casinoView();queue(t<0?650:t===5?5000:1900);
+}
+/* skatans plundring */
+function bo(c,v,open){
+  c.clearRect(0,0,160,130);c.lineCap='round';
+  const el=(a,b,w,h,f,q=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(a,b,w,h,q,0,TAU);c.fill()};
+  el(80,62,58,17,'#4a2c1c');
+  if(!open)for(const[a,q]of[[56,-.2],[80,0],[104,.2]]){el(a,50,14,20,'#9cc7d3',q);el(a-4,43,3,5,'#e2f2f5',q)}
+  else if(v)for(let i=0;i<3;i++)sym(c,0,[54,106,80][i],[48,48,36][i],1);
+  c.fillStyle='#8a5a34';c.beginPath();c.moveTo(16,60);c.quadraticCurveTo(80,92,144,60);c.quadraticCurveTo(134,120,80,120);c.quadraticCurveTo(26,120,16,60);c.fill();
+  for(let i=0;i<16;i++){c.strokeStyle=['#6b4224','#a8743f','#c4935a'][i%3];c.lineWidth=3.4;const y=74+(i%5)*9,a=22+(i*37%60)+(i%5)*4;c.beginPath();c.moveTo(a,y);c.quadraticCurveTo(a+24,y+9,Math.min(138-(i%5)*5,a+50),y-1);c.stroke()}
 }
 function loot(i){
   const q=cas.raid;if(!raiding()||q.open.includes(i))return;
   audio();q.open.push(i);keep();const v=q.v[i],left=3-q.open.length;
-  if(v){pay(v);tone(1180,.2,'sine',.14,1760)}else tone(220,.2,'triangle',.14,140);
+  if(v){pay(v);tone(1180,.2,'sine',.14,1760);fest=.5;spruta(0,6)}else tone(220,.2,'triangle',.14,140);
   const sum=q.open.reduce((a,j)=>a+q.v[j],0);
-  $('kmsg').textContent=left?(v?'+'+v+' mynt. ':'Tomt! ')+left+' kvar att välja.':'Skatorna fick med sig '+sum+' mynt.';
-  casinoView();if(!left){$('snurra').focus();queue(1800)}
+  saga(left?(v?'+'+v+' mynt! ':'Tomt! ')+left+' kvar att välja':'Skatorna tog med sig '+sum+' mynt');
+  casinoView();if(!left){$('snurra').focus({preventScroll:true});queue(1800)}
 }
-$('bon').innerHTML='<button><canvas width="128" height="100"></canvas><span></span></button>'.repeat(4);
-[...$('bon').children].forEach((b,i)=>{
-  const c=b.firstChild.getContext('2d');c.lineCap='round';
-  c.fillStyle='#cfe3ea';for(const a of[44,64,84]){c.beginPath();c.ellipse(a,46,13,18,0,0,TAU);c.fill()}
-  c.fillStyle='#8a5a34';c.beginPath();c.moveTo(14,48);c.quadraticCurveTo(64,66,114,48);c.quadraticCurveTo(104,94,64,94);c.quadraticCurveTo(24,94,14,48);c.fill();
-  c.strokeStyle='#4a2c2c';c.lineWidth=4;for(const y of[62,74]){c.beginPath();c.moveTo(26,y);c.quadraticCurveTo(64,y+14,102,y);c.stroke()}
-  b.onclick=()=>loot(i);
-});
-$('insats').innerHTML=BETS.map(b=>`<button>${b} snurr<small></small></button>`).join('');
-[...$('insats').children].forEach((b,i)=>b.onclick=()=>{cas.bet=BETS[i];keep();casinoView()});
-$('vinst').innerHTML=SYM.map(()=>'<li><canvas width="56" height="56"></canvas><span></span></li>').join('');
-[...$('vinst').children].forEach((l,i)=>sym(l.firstChild.getContext('2d'),i,28,28,1.15));
+$('bon').innerHTML='<button><canvas width="160" height="130"></canvas><span></span></button>'.repeat(4);
+[...$('bon').children].forEach((b,i)=>b.onclick=()=>loot(i));
+/* dubbla: gissa vilken fågel som gömmer sig, 50/50 */
+$('dubbel').innerHTML=[0,2].map(i=>`<button><canvas width="140" height="110"></canvas><span>${BIRDS[i].n}</span></button>`).join('');
+[...$('dubbel').children].forEach((b,i)=>{bird(b.firstChild.getContext('2d'),66,62,1,0,[0,2][i],.1,2.5);b.onclick=()=>gissa(i)});
+function dubbla(){
+  if(!dub||spinning||dubSvar||dub>money)return;
+  auto=false;clearTimeout(nextSpin);audio();vinnare=-1;$('dubbel').hidden=false;
+  saga('Vem gömmer sig? Rätt ger '+dub*2+' mynt');casinoView();$('dubbel').firstChild.focus({preventScroll:true});
+}
+function gissa(i){
+  if(dubSvar||!dub||$('dubbel').hidden)return;
+  const n=dub,svar=Math.random()<.5?0:1,ratt=svar===i;dubSvar={svar,ratt};pay(ratt?n:-n);
+  dub=ratt&&n*2<=DUBTAK?n*2:0;
+  if(ratt){fest=1.5;spruta(0,20);[784,988,1319].forEach((f,j)=>tone(f,.2,'triangle',.14,f,j*.08))}else tone(300,.4,'triangle',.16,90);
+  saga(ratt?'Rätt! Du har nu '+n*2+' mynt':'Det var '+BIRDS[[0,2][svar]].n.toLowerCase()+', '+n+' mynt borta');casinoView();
+  setTimeout(()=>{dubSvar=null;if(!dub)$('dubbel').hidden=true;casinoView()},1500);
+}
+$('dubbla').onclick=()=>$('dubbel').hidden?dubbla():($('dubbel').hidden=true,dub=0,saga('Mynten är dina'),casinoView());
+/* reglagen */
+$('insats').innerHTML=BETS.map((b,i)=>`<button style="--b:${['#2f7d4f','#c8102e','#1f5f8b','#3a1420'][i]}">${b}</button>`).join('');
+[...$('insats').children].forEach((b,i)=>b.onclick=()=>{cas.bet=BETS[i];keep();tone(700+i*120,.06,'triangle',.1);casinoView()});
+$('vinst').innerHTML=SYM.map(()=>'<li><canvas width="80" height="80"></canvas><span></span></li>').join('');
+[...$('vinst').children].forEach((l,i)=>sym(l.firstChild.getContext('2d'),i,40,40,1.75));
 function spinsLeft(){
   fill();const s=Math.max(0,Math.ceil((REFILL-(Date.now()-cas.at))/1000));
   $('kantal').textContent=cas.spins||'';
-  $('kvar').textContent=cas.spins+' gratissnurr kvar'+(cas.spins<FULL?', en ny om '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'')+'. Därefter kostar en snurr '+COST+' mynt.'+(cas.extra?' '+studsOrd(cas.extra)+' sparade.':'');
+  $('kvar').textContent=cas.spins+' gratissnurr kvar'+(cas.spins<FULL?', en ny om '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'')+'. Sedan kostar varje snurr '+COST+' mynt. Guld ger 1 och påse 2 mynt även utan tre lika.'+(cas.extra?' '+studsOrd(cas.extra)+' sparade.':'');
 }
 function casinoView(){
-  spinsLeft();$('kcash').textContent=money+' mynt';
+  spinsLeft();
   if(!spinning&&price(cas.bet)>money){auto=false;cas.bet=[...BETS].reverse().find(b=>price(b)<=money)||1}
-  const broke=!spinning&&price(1)>money;
-  const q=cas.raid,go=$('snurra');$('rulle').hidden=!!q;$('bon').hidden=!q;
+  const broke=!spinning&&price(1)>money,q=cas.raid,go=$('snurra'),p=price(cas.bet),gissar=!$('dubbel').hidden;
+  $('bon').hidden=!q;
   if(q)[...$('bon').children].forEach((b,i)=>{
-    const open=q.open.includes(i),show=open||!raiding();b.disabled=show;b.className=show&&!open?'kvar':'';
-    b.lastChild.textContent=show?(q.v[i]?q.v[i]+' mynt':'Tomt'):'Välj';
+    const open=q.open.includes(i),show=open||!raiding();b.disabled=show;b.className=open?q.v[i]?'vald':'':show?'kvar':'';
+    bo(b.firstChild.getContext('2d'),q.v[i],show);b.lastChild.textContent=show?(q.v[i]?q.v[i]+' mynt':'Tomt'):'Välj';
   });
-  [...$('insats').children].forEach((b,i)=>{b.setAttribute('aria-pressed',cas.bet===BETS[i]);const p=price(BETS[i]);b.lastChild.textContent=p?p+' mynt':'Gratis';b.disabled=p>money&&cas.bet!==BETS[i]});
-  go.disabled=!!raiding()||broke;go.textContent=raiding()?'Välj tre bon':broke?'Slut på mynt':'Snurra';
-  $('auto').disabled=broke;$('auto').setAttribute('aria-pressed',auto);$('auto').textContent=auto?'Auto på':'Auto';
-  [...$('vinst').children].forEach((l,i)=>l.lastChild.textContent=SYM[i][0]+': '+SYM[i][2](cas.bet));
+  [...$('dubbel').children].forEach((b,i)=>{b.disabled=!!dubSvar;b.className=dubSvar?dubSvar.svar===i?'ratt':'fel':''});
+  [...$('insats').children].forEach((b,i)=>{const c=price(BETS[i]);b.setAttribute('aria-pressed',cas.bet===BETS[i]);b.setAttribute('aria-label',BETS[i]+' snurr, '+(c?c+' mynt':'gratis'));b.disabled=spinning||c>money&&cas.bet!==BETS[i]});
+  go.disabled=!!raiding()||broke||!!dubSvar;
+  go.innerHTML=raiding()?'Välj tre bon':broke?'Slut på mynt':'Snurra<small>'+(p?p+' mynt'+(cas.spins?' + '+cas.spins+' gratis':''):cas.bet>1?cas.bet+' gratissnurr':'Gratis')+'</small>';
+  const kan=!spinning&&!auto&&!q&&dub>0&&dub<=money;
+  $('dubbla').hidden=!kan;$('auto').hidden=kan;$('dubbla').disabled=!!dubSvar;$('dubbla').innerHTML=gissar?'Ta hem<small>'+(dub||0)+' mynt</small>':'Dubbla<small>'+dub+' mynt</small>';
+  $('auto').disabled=broke||!!dubSvar;$('auto').setAttribute('aria-pressed',auto);$('auto').textContent=auto?'Stoppa':'Auto';
+  [...$('vinst').children].forEach((l,i)=>{l.className=vinnare===i&&!spinning?'vann':'';l.lastChild.textContent=SYM[i][2](cas.bet)});
 }
 function casino(open){
-  $('kasino').hidden=!open;$('panel').hidden=open;if(!open){auto=false;clearTimeout(nextSpin);return}
-  cheatPanel(false);if(!spinning)$('kmsg').textContent=raiding()?'Skatorna plundrar! Välj tre bon.':price(1)<=money?'Tre lika ger storvinst.':'Plocka mynt i en runda så kan du snurra mer.';
-  casinoView();drawReels();
+  $('kasino').hidden=!open;$('panel').hidden=open;
+  if(!open){
+    auto=false;clearTimeout(nextSpin);
+    if(spinning){spinning=false;reels.forEach(r=>{r.done=true;r.p=r.s.length-2;r.v=0});payout(reels.map(r=>r.s[r.s.length-2]))} // stängd mitt i en snurr: vinsten räknas ändå
+    dub=0;$('dubbel').hidden=true;bits=[];fest=0;return menu();
+  }
+  cheatPanel(false);vinnare=-1;shown=money;$('kcash').textContent=money;
+  saga(raiding()?'Skatorna plundrar! Välj tre bon':price(1)<=money?'Dra i spaken!':'Plocka mynt i en runda först');
+  casinoView();igang();
 }
+$('maskin').onclick=e=>{if(!e.target.closest('button')&&$('bon').hidden&&$('dubbel').hidden)spin()};
 $('snurra').onclick=spin;
 $('auto').onclick=()=>{auto=!auto;if(auto&&!spinning)spin();else if(!auto)clearTimeout(nextSpin);casinoView()};
 $('kasopen').onclick=e=>{casino(true);if(!e.detail)$('snurra').focus()};
 $('kback').onclick=e=>{casino(false);if(!e.detail)$('kasopen').focus()};
+document.fonts?.ready.then(()=>{husk=null});
 setInterval(()=>{const was=cas.spins;spinsLeft();if(was!==cas.spins&&!$('kasino').hidden)casinoView()},1000);
 /* topplista: gemensam databas i Firebase, tom adress = avstängd */
 const DB='https://domherren-d932a-default-rtdb.europe-west1.firebasedatabase.app';
@@ -781,7 +945,7 @@ $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261224151235';
+const VER='20261224151934';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
