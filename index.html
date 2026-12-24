@@ -47,7 +47,33 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #kasino button:focus-visible{outline-color:#f6cf2f}
 body:has(#kasino:not([hidden])) :is(#snd,#fusk){z-index:1}
 body:has(#kasino:not([hidden])) #cheat{z-index:2}
-#panel,#shop{position:fixed;left:50%;bottom:max(20px,5vh);transform:translateX(-50%);width:min(360px,calc(100% - 32px));background:var(--snow);color:#3a1420;border-radius:26px;padding:20px 20px 18px;text-align:center;max-height:calc(100% - 32px);overflow-y:auto;touch-action:pan-y}
+#shop{position:fixed;left:50%;bottom:max(20px,5vh);transform:translateX(-50%);width:min(360px,calc(100% - 32px));background:var(--snow);color:#3a1420;border-radius:26px;padding:20px 20px 18px;text-align:center;max-height:calc(100% - 32px);overflow-y:auto;touch-action:pan-y}
+#panel{position:fixed;inset:0;margin:auto;width:min(440px,100%);display:flex;flex-direction:column;padding-top:62px;text-align:center;overflow-y:auto;touch-action:pan-y;color:var(--himmel,#3a1420);pointer-events:none}
+#panel button,#ark{pointer-events:auto}
+#panel>*{flex:none}
+#panel>h1{margin-top:auto;padding:0 12px;font-size:clamp(40px,min(8vh,14vw),64px);line-height:1;color:inherit}
+#panel>#msg{margin:4px auto 0;padding:0 24px;max-width:350px;min-height:1.35em;font-size:16px;line-height:1.35}
+#panel>h1,#panel>#msg{text-shadow:0 0 6px var(--luft,#f3c1b5),0 0 6px var(--luft,#f3c1b5),0 0 12px var(--luft,#f3c1b5)}
+@media(max-height:700px){#panel{padding-top:58px}#pall .p1 .stam{padding-bottom:46px!important}#pall .p2 .stam{padding-bottom:30px!important}#pall .p3 .stam{padding-bottom:22px}#panel>#msg{font-size:15px}}
+#ny{align-self:center;min-height:44px;margin-top:8px;padding:4px 18px 0;border-radius:22px;background:var(--red);color:#fff;font-size:15px}
+#ny[hidden],#pall[hidden]{display:none}
+#pall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;width:calc(100% - 40px);margin:10px auto 0;padding:0;background:none;color:#3a1420}
+#pall>span{display:block}
+#pall canvas{display:block;width:100%;height:auto;margin-bottom:-13px;position:relative}
+#pall .stam{display:block;padding:20px 5px 26px;border-radius:50% 50% 0 0/14px 14px 0 0;background:
+  radial-gradient(ellipse 50% 9px at 50% 9px,#e9cfae 0 60%,#c79f78 62% 78%,#e9cfae 80% 98%,#0000 100%),
+  radial-gradient(ellipse 13px 3px at 0 44px,#2b2026 96%,#0000),radial-gradient(ellipse 10px 2.5px at 100% 62px,#2b2026 96%,#0000),
+  radial-gradient(ellipse 9px 2.5px at 0 84px,#2b2026 96%,#0000),radial-gradient(ellipse 12px 3px at 100% 104px,#2b2026 96%,#0000),#fbf4ea}
+#pall .p1 .stam{padding-bottom:58px}#pall .p2 .stam{padding-bottom:38px}
+#pall b{display:block;font-size:27px;font-weight:800;line-height:1.05}
+#pall i{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:15px;line-height:1.35}
+#pall .jag b{color:var(--red)}
+#pall .tom{opacity:.75}
+#ark{position:relative;margin-top:-16px;padding:20px 20px max(18px,env(safe-area-inset-bottom));border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--snow);color:#3a1420}
+body:has(:is(#panel,#shop,#topplista):not([hidden])) #hud{visibility:hidden}
+body:has(#panel:not([hidden])) :is(#snd,#fusk){z-index:1}
+body:has(#panel:not([hidden])) #cheat{z-index:2}
+body:has(#panel:not([hidden])) #purse{top:18px;right:auto;left:50%;transform:translateX(-50%)}
 #panel[hidden],#shop[hidden],#kasino[hidden],#kasino [hidden]{display:none}
 #khead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
 #khead h2{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:#f6cf2f}
@@ -79,7 +105,8 @@ body:has(#kasino:not([hidden])) #cheat{z-index:2}
 #shophead canvas{width:66px;height:60px;flex:none}
 #shop h2{margin:0;font-size:32px;font-weight:800;line-height:1.05;color:var(--red);text-align:left}
 #back{width:100%;min-height:50px;margin-top:12px;padding-top:4px;border-radius:25px;background:var(--red);color:#fff;font-size:19px;font-weight:800}
-#toppknapp{width:100%;min-height:46px;margin-top:10px;padding:6px 14px 3px;border-radius:23px;background:#f6cf2f;font-size:15px;line-height:1.2}
+#toppknapp{width:100%;min-height:44px;padding:4px 14px 0;border-radius:22px;background:none;font-size:15px;line-height:1.2}
+#toppknapp.ropa{margin-bottom:8px;background:#f6cf2f}
 #toppknapp[hidden],#topplista[hidden]{display:none}
 #topplista{position:fixed;left:50%;bottom:max(20px,5vh);transform:translateX(-50%);width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);overflow-y:auto;touch-action:pan-y;padding:20px 20px 18px;border-radius:26px;background:var(--snow);color:#3a1420}
 #topplista h2{margin:0;font-size:32px;font-weight:800;line-height:1.05;color:var(--red)}
@@ -93,24 +120,25 @@ body:has(#kasino:not([hidden])) #cheat{z-index:2}
 #namnform button{min-height:48px;padding:4px 18px 0;border-radius:24px;background:#f6cf2f;font-weight:800}
 #toppback{width:100%;min-height:50px;margin-top:12px;padding-top:4px;border-radius:25px;background:var(--red);color:#fff;font-size:19px;font-weight:800}
 #purse.off::before{display:none}
-#clean{width:100%;min-height:46px;margin-top:12px;padding-top:4px;border-radius:23px;background:#f6cf2f;font-weight:800}
+#clean{width:100%;min-height:44px;margin-top:8px;padding-top:4px;border-radius:22px;background:#f6cf2f;font-weight:800}
 #clean[hidden]{display:none}
-#row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-#shopen,#kasopen{flex:none;min-height:50px;padding:4px 14px 0;border-radius:25px;background:#f6ded3}
+#row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#shopen,#kasopen{min-height:48px;padding:4px 14px 0;border-radius:24px;background:#f6ded3}
+#kantal:not(:empty){display:inline-block;min-width:26px;margin-left:4px;padding:2px 6px 0;border-radius:13px;background:#f6cf2f;font-size:14px}
 h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
 #panel p,#shop p,#kasino p{margin:6px 0 0}
-#birds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 8px}
-#birds button{background:#f6ded3;border-radius:16px;padding:4px 0;min-height:60px;font-size:13px;line-height:1.2}
+#birds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+#birds button{background:#f6ded3;border-radius:16px;padding:2px 0 0;min-height:58px;font-size:13px;line-height:1.2}
 #birds button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
-#pace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-#pace button{background:#f6ded3;border-radius:16px;padding:4px 0 0;min-height:44px;font-size:13px;line-height:1.2}
+#pace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;border-radius:22px;background:#f6ded3}
+#pace button{border-radius:22px;padding:4px 0 0;min-height:44px;background:none;font-size:14px;line-height:1.2}
 #pace button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
 #birds button:disabled{cursor:default;color:#6d4a50}
 #birds canvas{width:44px;height:40px;display:block;margin:0 auto}
-#bar{height:8px;border-radius:4px;background:#f6ded3;overflow:hidden}
-#bar i{display:block;height:100%;background:var(--red);width:0}
-#next{font-size:14px}
-#go{flex:1 1 105px;min-height:50px;border-radius:25px;background:var(--red);color:#fff;font-size:19px;font-weight:800;padding-top:4px}
+
+
+#panel #next{margin-top:6px;font-size:13px;line-height:1.3}
+#go{width:100%;min-height:60px;padding-top:5px;border-radius:30px;background:var(--red);color:#fff;font-size:26px;font-weight:800}
 </style>
 </head>
 <body>
@@ -121,14 +149,18 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
 <button id="fusk" aria-expanded="false" aria-controls="cheat">Fusk</button>
 <section id="panel">
   <h1 id="ttl">Domherren</h1>
-  <p id="msg">Tryck för att släppa taget och flyg till nästa rönnbärsklase. Hoppa inom ett varv så växer flytet. Du får <span id="antal">tre</span> studsar mot björkarna per runda. Samla mynt i luften och handla i butiken. Var femte klase ger en gratis snurr i kasinot.</p>
-  <div id="birds"></div>
-  <div id="bar"><i></i></div>
-  <p id="next"></p>
-  <button id="toppknapp" hidden>Topplista</button>
-  <div id="pace" role="group" aria-label="Hastighet"></div>
-  <button id="clean" hidden>Stäng av fusket och få mynt</button>
-  <div id="row"><button id="shopen">Butik</button><button id="kasopen">Kasino <b id="kantal"></b></button><button id="go">Flyg</button></div>
+  <p id="msg">Tryck för att flyga till nästa klase. Hoppa inom ett varv så växer flytet.</p>
+  <button id="ny" hidden>Ny version finns, tryck för att uppdatera</button>
+  <button id="pall" hidden></button>
+  <div id="ark">
+    <button id="toppknapp" hidden>Topplista</button>
+    <button id="go">Flyg</button>
+    <div id="row"><button id="shopen">Butik</button><button id="kasopen">Kasino <b id="kantal"></b></button></div>
+    <button id="clean" hidden>Stäng av fusket och få mynt</button>
+    <div id="birds"></div>
+    <p id="next"></p>
+    <div id="pace" role="group" aria-label="Hastighet"></div>
+  </div>
 </section>
 <section id="shop" aria-labelledby="sht" hidden>
   <div id="shophead"><canvas id="model" width="132" height="120" aria-hidden="true"></canvas><div><h2 id="sht">Butik</h2><p id="cash" class="mynt" aria-live="polite"></p></div></div>
@@ -476,21 +508,22 @@ function bird(c,px,py,vx,vy,k,flap,s=1,w=null){
 const flakes=Array.from({length:calm?0:70},()=>({x:Math.random(),y:Math.random(),r:rnd(1,3),v:rnd(18,55)}));
 function draw(){
   const goal=Math.floor(G.hops/10);G.z=(G.z??goal)>goal?goal:Math.min(goal,(G.z??goal)+.014);const i=Math.floor(G.z),t=G.z-i,A=SKY[i%5],B=SKY[(i+1)%5];
-  sky=t?A.map((c,j)=>j<2?mix(c,B[j],t):t>.5?B[2]:c):A;$('hud').style.color=sky[2];
+  sky=t?A.map((c,j)=>j<2?mix(c,B[j],t):t>.5?B[2]:c):A;$('hud').style.color=sky[2];$('panel').style.setProperty('--himmel',sky[2]);$('panel').style.setProperty('--luft',sky[0]);
   x.setTransform(S,0,0,S,rnd(-shake,shake)*S,rnd(-shake,shake)*S);
   x.fillStyle=sky[0];x.fillRect(-20,-20,W+40,H+40);
   forest(.12,190,150,.16);forest(.3,300,230,.34);
   birch(-1);birch(1);
   const oy=H*.66-G.cam,b=G.b;
-  for(const n of G.nodes){const y=n.y+oy;if(y>-90&&y<H+90)drawNode(n,y)}
-  if(!G.cheat)for(const n of G.nodes)if(n.coin&&n.k>G.cur)drawCoin(n.coin,n.coin.y+oy,n.k);
+  const vila=G.mode==='start'||G.mode==='dead'&&clock-deadAt>.45; // menyn är uppe: bara skogen bakom
+  if(!vila)for(const n of G.nodes){const y=n.y+oy;if(y>-90&&y<H+90)drawNode(n,y)}
+  if(!G.cheat&&!vila)for(const n of G.nodes)if(n.coin&&n.k>G.cur)drawCoin(n.coin,n.coin.y+oy,n.k);
   if(G.mode==='play'&&b.st==='orbit'&&(cheats.aim||G.hops<5)){
     const len=cheats.aim?300:120;
     x.strokeStyle=sky[2];x.globalAlpha=cheats.aim?.75:.75-G.hops*.13;x.lineWidth=3;x.setLineDash([1,10]);x.beginPath();
     x.moveTo(ox+b.x+b.vx*24,b.y+oy+b.vy*24);x.lineTo(ox+b.x+b.vx*len,b.y+oy+b.vy*len);x.stroke();x.setLineDash([]);x.globalAlpha=1;
   }
-  b.trail.forEach(([p,q],i)=>{x.globalAlpha=i/26;dot(ox+p,q+oy,2+i*.35+G.flow*.25,G.flow>4?BIRDS[pick].belly:'#fffaf3')});x.globalAlpha=1;
-  bird(x,ox+b.x,b.y+oy,b.vx,b.vy,pick,Math.sin(clock*(b.st==='fly'?38:17))*.7,1.05,wear);
+  if(!vila)b.trail.forEach(([p,q],i)=>{x.globalAlpha=i/26;dot(ox+p,q+oy,2+i*.35+G.flow*.25,G.flow>4?BIRDS[pick].belly:'#fffaf3')});x.globalAlpha=1;
+  if(!vila)bird(x,ox+b.x,b.y+oy,b.vx,b.vy,pick,Math.sin(clock*(b.st==='fly'?38:17))*.7,1.05,wear);
   for(const p of parts){x.globalAlpha=1-p.t/1.1;dot(ox+p.x,p.y+oy,p.r,p.c)}
   x.textAlign='center';x.font='800 24px Grandstander,sans-serif';
   for(const p of pops){
@@ -508,11 +541,10 @@ function menu(){
   $('birds').innerHTML=BIRDS.map((q,i)=>`<button id="b${i}" aria-pressed="${i===pick}" ${locked(q)?'disabled':''}><canvas width="88" height="80"></canvas>${locked(q)?q.at+' p':q.n}</button>`).join('');
   document.querySelectorAll('#birds canvas').forEach((c,i)=>{const k=c.getContext('2d');bird(k,44,42,1,0,i,.1,1.6,i===pick?wear:null);
     if(locked(BIRDS[i])){k.globalCompositeOperation='source-in';k.fillStyle='#d3aba3';k.fillRect(0,0,88,80)}
-    c.parentNode.onclick=()=>{pick=i;save('bird',i);menu()}});
+    c.parentNode.onclick=()=>{pick=i;save('bird',i);menu();pallen()}});
   fill();$('kantal').textContent=cas.spins||'';
-  const nx=BIRDS.find(q=>q.at>best),pv=BIRDS.filter(q=>q.at<=best).pop();
-  document.querySelector('#bar i').style.width=nx?(best-pv.at)/(nx.at-pv.at)*100+'%':'100%';
-  $('next').textContent='Rekord '+best+(nx?', '+(nx.at-best)+' kvar till nästa fågel':', alla fåglar upplåsta');
+  const nx=BIRDS.find(q=>q.at>best);
+  $('next').textContent='Rekord '+best+(nx?', '+(nx.at-best)+' poäng till '+nx.n.toLowerCase():', alla fåglar upplåsta');
 }
 $('pace').innerHTML=PACE.map(q=>`<button>${q[0]}</button>`).join('');
 function paces(){[...$('pace').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pace))}
@@ -532,7 +564,7 @@ function wares(){
     if(slot&&full)b.setAttribute('aria-pressed',on);
   });
 }
-function bounceWord(){const a=$('antal');if(a)a.textContent=['tre','fyra','fem','sex'][lvl('studs')]}
+
 [...$('wares').children].forEach((b,i)=>b.onclick=e=>{
   const[k,,,cost,slot]=WARES[i],l=lvl(k);audio();
   if(l<cost.length){
@@ -541,11 +573,10 @@ function bounceWord(){const a=$('antal');if(a)a.textContent=['tre','fyra','fem',
     tone(660,.14);tone(990,.3);
   }else if(slot)wear[slot]=wear[slot]===k?null:k;
   save('klader',wear);if(G.mode==='start')G.wall=walls();
-  hud();bounceWord();menu();wares();if(e.detail)b.blur();
+  hud();menu();wares();pallen();if(e.detail)b.blur();
 });
 $('shopen').onclick=e=>{shop(true);if(!e.detail)$('back').focus()};
 $('back').onclick=e=>{shop(false);if(!e.detail)$('shopen').focus()};
-bounceWord();
 /* kasino: bara spelets egna mynt */
 const FULL=10,REFILL=3e5,MAXTRA=5,BETS=[1,3,10,50],COST=10; // gratis snurr upp till 10, en var femte minut, sedan mynt
 const cas={spins:FULL,at:Date.now(),extra:0,bet:1,raid:null,...load('kasino',{})};
@@ -704,7 +735,7 @@ setInterval(()=>{const was=cas.spins;spinsLeft();if(was!==cas.spins&&!$('kasino'
 const DB='https://domherren-d932a-default-rtdb.europe-west1.firebasedatabase.app';
 const topp={id:Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>(v%36).toString(36)).join(''),namn:'',basta:0,skickat:'',...load('topp',{})};
 save('topp',topp);
-let rader=[],toppfel='',synkar=false,igen=false;
+let rader=load('rader',[]),toppfel='',synkar=false,igen=false;
 async function sync(){
   if(!DB)return;
   if(synkar){igen=true;return}
@@ -717,26 +748,48 @@ async function sync(){
       topp.skickat=vill;save('topp',topp);
     }
     const s=await fetch(DB+'/topp.json');if(!s.ok)throw Error('nekad');
-    rader=Object.entries(await s.json()||{}).map(([id,q])=>({id,namn:String(q.namn),poang:+q.poang||0,tid:+q.tid||0})).sort((a,b)=>b.poang-a.poang||a.tid-b.tid);
+    rader=Object.entries(await s.json()||{}).map(([id,q])=>({id,namn:String(q.namn),poang:+q.poang||0,tid:+q.tid||0})).sort((a,b)=>b.poang-a.poang||a.tid-b.tid);save('rader',rader.slice(0,50));
   }catch(e){toppfel=e.message==='nekad'?'Topplistan svarar inte som den ska just nu.':'Ingen kontakt. Ditt rekord skickas när du har nät.'}
   synkar=false;toppvy();
   if(igen){igen=false;sync()}
 }
 function toppvy(){
   const i=rader.findIndex(q=>q.id===topp.id),jag=rader[i],fore=rader[i-1],efter=rader[1];
-  $('toppknapp').hidden=!DB;
-  $('toppknapp').textContent='Topplista: '+(!topp.namn?'skriv ditt namn och var med':!jag?(topp.basta?'ditt rekord väntar på nät':'spela en runda så är du med'):
+  $('toppknapp').hidden=$('pall').hidden=!DB;$('toppknapp').className=topp.namn?'':'ropa';
+  const text=(!topp.namn?'skriv ditt namn på listan':!jag?(topp.basta?'ditt rekord väntar på nät':'spela en runda så är du med'):
     i?'plats '+(i+1)+', '+(fore.poang-jag.poang)+' poäng efter '+fore.namn:efter?'du leder med '+(jag.poang-efter.poang)+' poäng':'du är först på listan');
+  $('toppknapp').textContent=text[0].toUpperCase()+text.slice(1);
+  pallen();
   $('rader').replaceChildren(...rader.slice(0,10).map((q,n)=>{
     const l=document.createElement('li');if(q.id===topp.id)l.className='jag';
     l.append(...[n+1,q.namn,q.poang].map(t=>{const e=document.createElement('span');e.textContent=t;return e}));return l}));
   $('toppmsg').textContent=toppfel||(rader.length?'':'Ingen är med än.');
 }
+// prispall: fågel på björkstubbe, etta i mitten
+function pallen(){
+  $('pall').replaceChildren(...[1,0,2].map(n=>{
+    const q=rader[n],min=q&&q.id===topp.id,e=document.createElement('span'),st=document.createElement('span'),namn=document.createElement('i'),po=document.createElement('b'),c=document.createElement('canvas');
+    e.className='p'+(n+1)+(min?' jag':'')+(q?'':' tom');st.className='stam';c.width=220;c.height=132;
+    namn.textContent=q?q.namn:'Ledig plats';po.textContent=q?q.poang:n+1;st.append(namn,po);e.append(c,st);
+    if(q)bird(c.getContext('2d'),108,92,1,0,min?pick:n,.1,2.7,min?{hals:wear.hals,huvud:n?wear.huvud:'krona'}:n?null:{huvud:'krona'});
+    return e}));
+  $('pall').setAttribute('aria-label','Topplista. '+(rader.slice(0,3).map((q,n)=>(n+1)+': '+q.namn+' '+q.poang).join(', ')||'Ingen är med än')+'. Visa hela listan');
+}
 function board(open){$('topplista').hidden=!open;$('panel').hidden=open;if(open){cheatPanel(false);$('namn').value=topp.namn;toppvy();sync()}}
-$('toppknapp').onclick=e=>{board(true);if(!e.detail)$('toppback').focus()};
+$('pall').onclick=$('toppknapp').onclick=e=>{board(true);if(!e.detail)$('toppback').focus()};
 $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
+/* håll listan färsk och säg till när en ny version ligger ute */
+const VER='20261224151235';
+async function nytt(){
+  if(G.mode==='play'||document.hidden)return;
+  sync();
+  try{const s=await fetch('version.txt',{cache:'no-cache'});if(s.ok&&(await s.text()).trim()!==VER)$('ny').hidden=false}catch{}
+}
+$('ny').onclick=()=>location.reload();
+document.addEventListener('visibilitychange',nytt);
+setInterval(nytt,60000);
 /* fusk */
 function cheatPanel(open){$('cheat').hidden=!open;$('fusk').setAttribute('aria-expanded',open);$('stop').hidden=G.mode!=='play'}
 $('cheats').innerHTML=CHEATS.map(([,n,d])=>`<button><span>${n}<small>${d}</small></span><b></b></button>`).join('');
