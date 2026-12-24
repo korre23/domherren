@@ -34,13 +34,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #cheat p{margin:4px 6px 0;font-size:14px;line-height:1.35}
 #purse{position:fixed;top:64px;right:12px;padding:5px 12px 2px;border-radius:16px;background:var(--snow);color:#3a1420;font-size:15px;line-height:1.5;pointer-events:none}
 .mynt::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;border-radius:50%;background:var(--m,#f6cf2f);border:2px solid var(--k,#a86a10);vertical-align:-1px}
-#shop #slag{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:10px;font-size:14px}
-#cheats,#wares{display:grid;gap:6px;margin-top:12px}
-#cheats button,#wares button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:7px 14px 5px;border-radius:16px;background:#f6ded3;text-align:left;font-size:15px;line-height:1.2}
-#wares button:disabled{cursor:default;color:#6d4a50}
-#cheats button[aria-pressed=true],#wares button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
-#wares b{white-space:nowrap}
-#cheats small,#wares small{display:block;font-size:13px}
+#cheats{display:grid;gap:6px;margin-top:12px}
+#cheats button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:7px 14px 5px;border-radius:16px;background:#f6ded3;text-align:left;font-size:15px;line-height:1.2}
+#cheats button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
+#cheats small{display:block;font-size:13px}
 #stop{width:100%;min-height:44px;margin-top:10px;padding-top:4px;border-radius:22px;background:var(--red);color:#fff;font-weight:800}
 #kasino{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:58px;background:#12343b;color:#3a1420;text-align:center;overflow-y:auto;touch-action:pan-y}
 #kasino>*{flex:none}
@@ -92,7 +89,45 @@ body:has(.kblad:not([hidden])) #snd{visibility:hidden}
 #utdelning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
 #utdelning div{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;padding:6px 8px 4px;border-radius:14px;background:#f6ded3;font-size:14px;line-height:1.35}
 #utdelning canvas{width:62px;height:53px}
-#shop{position:fixed;left:50%;bottom:max(20px,5vh);transform:translateX(-50%);width:min(360px,calc(100% - 32px));background:var(--snow);color:#3a1420;border-radius:26px;padding:20px 20px 18px;text-align:center;max-height:calc(100% - 32px);overflow-y:auto;touch-action:pan-y}
+#shop{position:fixed;inset:0;z-index:3;overflow-y:auto;touch-action:pan-y;padding:16px max(16px,calc(50% - 230px)) 0;background:var(--snow);color:#3a1420}
+#shophead{display:flex;align-items:center;gap:10px}
+#shophead canvas{width:66px;height:60px;flex:none}
+#shop h2{flex:1;margin:0;font-size:34px;font-weight:800;line-height:1.05;color:var(--red)}
+#shop #cash{margin:0;padding:7px 14px 4px;border-radius:18px;background:#f6ded3;font-weight:800;white-space:nowrap}
+#flikar{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;border-radius:23px;background:#f6ded3;box-shadow:0 0 0 6px var(--snow)}
+#flikar button{min-height:46px;padding:4px 4px 0;border-radius:23px;background:none;font-size:15px}
+#flikar button[aria-selected=true]{background:#3a1420;color:#fffaf3}
+#varor{display:grid;gap:8px;margin:14px 0 0}
+#varor.rut{grid-template-columns:repeat(2,minmax(0,1fr))}
+#varor button{display:grid;align-items:center;gap:2px 10px;padding:10px 14px 8px;border-radius:18px;background:#f6ded3;text-align:left;line-height:1.25}
+#varor.rad button{grid-template-columns:minmax(0,1fr) auto;min-height:64px}
+#varor.rut button{align-content:start;justify-items:center;text-align:center;padding:8px 8px 12px}
+#varor canvas{width:112px;height:80px}
+#varor strong{font-size:17px;font-weight:800}
+#varor small{display:block;font-size:14px;font-weight:600}
+#varor .pris{min-width:74px;margin-top:4px;padding:6px 12px 3px;border-radius:16px;background:#f6cf2f;font-weight:800;text-align:center;white-space:nowrap}
+#varor .rad .pris,#varor.rad .pris{margin-top:0}
+#varor .steg{display:flex;gap:4px;margin-top:5px}
+#varor .steg i{width:22px;height:7px;border-radius:4px;background:#dfbcae}
+#varor .steg i.fylld{background:var(--red)}
+#varor button:disabled{cursor:default}
+#varor button:disabled .pris{background:#ead3c8;color:#6d4a50}
+#varor button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
+#varor button[aria-pressed=true] .pris{background:#fffaf3;color:#3a1420}
+#shop #slag{margin:12px 0 0;font-size:14px;line-height:1.4}
+#back{position:sticky;bottom:14px;width:100%;min-height:52px;margin:18px 0 14px;padding-top:4px;border-radius:26px;background:var(--red);color:#fff;font-size:19px;font-weight:800;box-shadow:0 0 0 14px var(--snow)}
+#ark:has(#radda:not([hidden])) #toppknapp:not(.ropa){display:none}
+#fordel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+#fordel button{min-height:62px;padding:3px 2px 0;border-radius:16px;background:#f6ded3;font-size:13px;line-height:1.2}
+#fordel button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
+#fordel button:disabled{color:#6d4a50;cursor:default}
+#fordel button:disabled canvas{opacity:.45}
+#fordel canvas{display:block;width:44px;height:28px;margin:0 auto}
+#fordel .mynt::before{width:10px;height:10px;margin-right:4px;border-width:1.5px;vertical-align:0}
+#radda{width:100%;min-height:52px;margin-bottom:8px;padding:4px 14px 0;border-radius:26px;background:#f6cf2f;font-size:18px;font-weight:800;line-height:1.1}
+#radda small{display:block;font-size:13px;font-weight:600}
+#radda[hidden]{display:none}
+#radda:disabled{background:#f6ded3;color:#6d4a50;cursor:default}
 #panel{position:fixed;inset:0;margin:auto;width:min(440px,100%);display:flex;flex-direction:column;padding-top:62px;text-align:center;overflow-y:auto;touch-action:pan-y;color:var(--himmel,#3a1420);pointer-events:none}
 #panel button,#ark{pointer-events:auto}
 #panel>*{flex:none}
@@ -119,11 +154,7 @@ body:has(:is(#panel,#shop,#topplista):not([hidden])) #hud{visibility:hidden}
 body:has(#panel:not([hidden])) :is(#snd,#fusk){z-index:1}
 body:has(#panel:not([hidden])) #cheat{z-index:2}
 body:has(#panel:not([hidden])) #purse{top:18px;right:auto;left:50%;transform:translateX(-50%)}
-#panel[hidden],#shop[hidden],#kasino[hidden],#kasino [hidden]{display:none}
-#shophead{display:flex;align-items:center;justify-content:center;gap:12px}
-#shophead canvas{width:66px;height:60px;flex:none}
-#shop h2{margin:0;font-size:32px;font-weight:800;line-height:1.05;color:var(--red);text-align:left}
-#back{width:100%;min-height:50px;margin-top:12px;padding-top:4px;border-radius:25px;background:var(--red);color:#fff;font-size:19px;font-weight:800}
+#shop[hidden],#panel[hidden],#kasino[hidden],#kasino [hidden]{display:none}
 #toppknapp{width:100%;min-height:44px;padding:4px 14px 0;border-radius:22px;background:none;font-size:15px;line-height:1.2}
 #toppknapp.ropa{margin-bottom:8px;background:#f6cf2f}
 #toppknapp[hidden],#topplista[hidden]{display:none}
@@ -146,14 +177,9 @@ body:has(#panel:not([hidden])) #purse{top:18px;right:auto;left:50%;transform:tra
 #kantal:not(:empty){display:inline-block;min-width:26px;margin-left:4px;padding:2px 6px 0;border-radius:13px;background:#f6cf2f;font-size:14px}
 h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
 #panel p,#shop p,#kasino p{margin:6px 0 0}
-#birds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-#birds button{background:#f6ded3;border-radius:16px;padding:2px 0 0;min-height:58px;font-size:13px;line-height:1.2}
-#birds button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
 #pace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;border-radius:22px;background:#f6ded3}
 #pace button{border-radius:22px;padding:4px 0 0;min-height:44px;background:none;font-size:14px;line-height:1.2}
 #pace button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
-#birds button:disabled{cursor:default;color:#6d4a50}
-#birds canvas{width:44px;height:40px;display:block;margin:0 auto}
 
 
 #panel #next{margin-top:6px;font-size:13px;line-height:1.3}
@@ -173,18 +199,20 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
   <button id="pall" hidden></button>
   <div id="ark">
     <button id="toppknapp" hidden>Topplista</button>
+    <button id="radda" hidden></button>
     <button id="go">Flyg</button>
     <div id="row"><button id="shopen">Butik</button><button id="kasopen">Kasino <b id="kantal"></b></button></div>
     <button id="clean" hidden>Stäng av fusket och få mynt</button>
-    <div id="birds"></div>
-    <p id="next"></p>
+    <p id="next">Köp till nästa runda</p>
+    <div id="fordel" role="group" aria-label="Köp till nästa runda"></div>
     <div id="pace" role="group" aria-label="Hastighet"></div>
   </div>
 </section>
 <section id="shop" aria-labelledby="sht" hidden>
-  <div id="shophead"><canvas id="model" width="132" height="120" aria-hidden="true"></canvas><div><h2 id="sht">Butik</h2><p id="cash" class="mynt" aria-live="polite"></p></div></div>
+  <div id="shophead"><canvas id="model" width="132" height="120" aria-hidden="true"></canvas><h2 id="sht">Butik</h2><p id="cash" class="mynt" aria-live="polite"></p></div>
+  <div id="flikar" role="tablist"><button role="tab">Fåglar</button><button role="tab">Förbättringar</button><button role="tab">Stil</button></div>
+  <div id="varor"></div>
   <p id="slag"></p>
-  <div id="wares"></div>
   <button id="back">Tillbaka</button>
 </section>
 <section id="topplista" aria-labelledby="tlt" hidden>
@@ -245,11 +273,15 @@ const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),TAU=Math.P
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('domherren-'+k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem('domherren-'+k,JSON.stringify(v))}catch{}};
-const BIRDS=[
-  {n:'Domherre',at:0,belly:'#e0263c',cap:'#1d1518',back:'#8c8f9c',cheek:'#e0263c'},
-  {n:'Talgoxe',at:40,belly:'#f6cf2f',cap:'#17191c',back:'#6f8f4e',cheek:'#ffffff'},
-  {n:'Blåmes',at:120,belly:'#ffe36b',cap:'#2f79c4',back:'#5b9bd0',cheek:'#ffffff'},
-  {n:'Kungsfiskare',at:400,belly:'#f2792b',cap:'#0c7f93',back:'#14a3b4',cheek:'#ffffff'}];
+const BIRDS=[ // k = kraft, pris = köps med mynt, at = låses upp med rekord
+  {n:'Domherre',at:0,d:'Ingen särskild kraft',belly:'#e0263c',cap:'#1d1518',back:'#8c8f9c',cheek:'#e0263c'},
+  {n:'Talgoxe',at:40,k:'studs',d:'En extra studs',belly:'#f6cf2f',cap:'#17191c',back:'#6f8f4e',cheek:'#ffffff'},
+  {n:'Blåmes',at:120,k:'bar',d:'Bären räcker 15 % längre',belly:'#ffe36b',cap:'#2f79c4',back:'#5b9bd0',cheek:'#ffffff'},
+  {n:'Kungsfiskare',at:400,k:'magnet',d:'Tar mynt på längre håll',belly:'#f2792b',cap:'#0c7f93',back:'#14a3b4',cheek:'#ffffff'},
+  {n:'Sidensvans',pris:2000,k:'dubbel',d:'Dubbla mynt i luften',belly:'#d9a987',cap:'#a5613f',back:'#7d6a62',cheek:'#2b1a16'},
+  {n:'Pilgrimsfalk',pris:6000,k:'flyt',d:'Första hoppet ger flyt ×3',belly:'#efe2c8',cap:'#27303c',back:'#56616f',cheek:'#ffffff'},
+  {n:'Fjälluggla',pris:15000,k:'sikte',d:'Siktlinje hela rundan',belly:'#ffffff',cap:'#ece7dc',back:'#c4c3c9',cheek:'#f6cf2f'},
+  {n:'Guldörn',pris:50000,k:'skydd',d:'Gratis fallskärm varje runda',belly:'#8a5526',cap:'#e0a93a',back:'#5a3414',cheek:'#f3cf7a'}];
 // en himmel per tio klasar
 const SKY=[['#f3c1b5','#a34d5e','#3a1420'],['#8d6ea6','#4a3265','#fffaf3'],['#1d4a50','#0d2a30','#fffaf3'],['#f7b75e','#b3592c','#3a1420'],['#a9d4d2','#3f7f86','#12333a']];
 let best=Math.max(120,load('best',0)),pick=load('bird',0),sound=load('sound',true),pace=load('pace',1);
@@ -262,26 +294,35 @@ const CHEATS=[
   ['flow','Maxflyt','Varje hopp ger flyt ×10'],
   ['aim','Lång siktlinje','Syns hela rundan'],
   ['auto','Autopilot','Fågeln hoppar själv'],
-  ['birds','Alla fåglar','Välj vilken du vill']];
-const locked=q=>!cheats.birds&&best<q.at;
-const cheating=()=>CHEATS.some(([k])=>k!=='birds'&&cheats[k]);
+  ['birds','Alla fåglar','Rundan räknas som fusk om du inte äger fågeln']];
+const akta=q=>q.pris?!!own['b'+BIRDS.indexOf(q)]:best>=q.at,locked=q=>!cheats.birds&&!akta(q); // äkta = upplåst på riktigt
+const kraft=k=>BIRDS[pick].k===k;
+const cheating=()=>CHEATS.some(([k])=>k!=='birds'&&cheats[k])||!akta(BIRDS[pick]);
 const WALLS=3; // studsar mot björkarna per runda, fler går att köpa
 // butik: nyckel, namn, beskrivning, pris per nivå, plats för kläder
 let money=load('mynt',0),own=load('kop',{}),wear=load('klader',{});
-if(!load('gava-1000',false)){money+=1000;save('mynt',money);save('gava-1000',true)} // engångsgåva per webbläsare
-const WARES=[
-  ['studs','Extra studs','En studs till varje runda',[20,50,120]],
-  ['bar','Tåligare bär','Klasarna räcker 10 % längre',[15,40,90]],
-  ['magnet','Myntmagnet','Fångar mynt på längre håll',[15,40,90]],
-  ['halsduk','Halsduk','Grön och fladdrande',[25],'hals'],
-  ['luva','Tomteluva','Lagom till jul',[40],'huvud'],
-  ['krona','Guldkrona','För riktiga höjdare',[200],'huvud']];
+const WARES=[ // förbättringar i nivåer, sedan stil med plats på fågeln
+  ['studs','Extra studs','En studs till varje runda',[150,500,1500,5000,15000]],
+  ['bar','Tåligare bär','Klasarna räcker 10 % längre',[100,350,1000,3500,10000]],
+  ['magnet','Myntmagnet','Fångar mynt på längre håll',[80,250,800,2500,8000]],
+  ['peng','Flygpeng','Mer mynt för poängen efter rundan',[200,700,2200,7000,20000]],
+  ['halsduk','Halsduk','',[100],'hals'],
+  ['luva','Tomteluva','',[250],'huvud'],
+  ['hatt','Hög hatt','',[1200],'huvud'],
+  ['krona','Guldkrona','',[5000],'huvud'],
+  ['eld','Eldsvans','',[800],'svans'],
+  ['sken','Norrskenssvans','',[3000],'svans'],
+  ['guld','Guldsvans','',[12000],'svans']];
+// köps inför en runda
+const FORDEL=[['flyt','Flygande start',40],['skydd','Fallskärm',60],['dubbel','Dubbla mynt',30]];
+let vald={};
+const RADDA=[50,150,450]; // rädda rundan, dyrare för varje gång
 // sällsynta mynt: värde, chans per klase, storlek, färger (kant, yta, glans), ljud
 const KIND=[null,
   {n:'Frost',v:3,odds:.14,r:10,c:['#2f6f9c','#a9dcf2','#ffffff'],wave:'sine',gap:.08,notes:[1319,1976]},
   {n:'Ametist',v:10,odds:.05,r:12,c:['#43206e','#a45be0','#f0dcff'],wave:'triangle',gap:.075,notes:[659,831,988,1319]},
   {n:'Norrsken',v:50,odds:.015,r:15,c:['#0b4a45','#3fe0a0','#fffaf3'],wave:'triangle',gap:.085,notes:[523,659,784,1047,1319,1568,2093]}];
-const lvl=k=>own[k]||0,walls=()=>WALLS+lvl('studs');
+const lvl=k=>own[k]||0,walls=()=>WALLS+lvl('studs')+(kraft('studs')?1:0);
 let G,W,H,S,ox,parts=[],pops=[],shake=0,deadAt=0,last=0,clock=0,sky=SKY[0];
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -293,7 +334,7 @@ function addNode(){
   const k=G.made++,p=G.nodes[G.nodes.length-1],d=Math.min(1,k/45),r=58-20*d;
   let nx=0;
   if(p){do nx=rnd(-135,135);while(Math.abs(nx-p.bx)<45)}
-  const life=k?(7-3.6*d)*(1+.1*lvl('bar')):1e9;
+  const life=k?(7-3.6*d)*(1+.1*lvl('bar')+(kraft('bar')?.15:0)):1e9;
   const move=k>14&&Math.random()<.25+d*.4?rnd(18,42):0;
   if(move)nx=Math.max(-105,Math.min(105,nx));
   G.nodes.push({k,bx:nx,x:nx,y:p?p.y-(p.r+r+rnd(24,52+34*d)):0,r,move,ph:rnd(0,TAU),life,left:life,side:nx<0?-1:1});
@@ -343,14 +384,14 @@ function fresh(mode){
 }
 const node=k=>G.nodes.find(n=>n.k===k);
 const studsar=()=>G.wall?G.wall+(G.wall>1?' studsar kvar':' studs kvar'):'Inga studsar kvar';
-function hud(){$('score').textContent=G.score;$('studs').textContent=cheats.god?'Obegränsade studsar':studsar();$('flow').textContent=G.flow>1?'Flyt ×'+G.flow:'';purse()}
+function hud(){$('score').textContent=G.score;$('studs').textContent=(cheats.god?'Obegränsade studsar':studsar())+(G.skydd?' + fallskärm':'');$('flow').textContent=G.flow>1?'Flyt ×'+G.flow:'';purse()}
 function purse(){
   const on=cheating(),off=on||!!(G.mode==='play'&&G.cheat),p=$('purse'); // fusk stoppar mynten: visa det
-  p.textContent=off?'Inga mynt':money;p.classList.toggle('off',off);p.setAttribute('aria-label',off?'Inga mynt i rundor med fusk':money+' mynt');
+  p.textContent=off?'Inga mynt':tal(money);p.classList.toggle('off',off);p.setAttribute('aria-label',off?'Inga mynt i rundor med fusk':money+' mynt');
   $('fusk').textContent=on?'Fusk på':'Fusk';$('clean').hidden=!on;
 }
 function collect(n){
-  const c=n.coin;n.coin=null;money+=c.v;G.earn+=c.v;save('mynt',money);purse();
+  const c=n.coin;n.coin=null;c.v*=1+(kraft('dubbel')?1:0)+(G.dubbel?1:0);money+=c.v;G.earn+=c.v;save('mynt',money);purse();
   const q=KIND[c.kind||0];
   if(q){
     pops.push({x:c.x,y:c.y-14,s:q.n+'mynt +'+c.v,t:c.kind===3?-.5:0});
@@ -361,7 +402,7 @@ function collect(n){
   }
   pops.push({x:c.x,y:c.y-14,s:'+'+c.v+' mynt',t:0});
   for(let i=0;i<6;i++)parts.push({x:c.x,y:c.y,vx:rnd(-120,120),vy:rnd(-160,20),t:0,c:'#f6cf2f',r:rnd(1.5,3)});
-  tone(1180,.16,'sine',.12,c.v>1?2360:1760);
+  tone(1180,.16,'sine',.12,c.v>4?2360:1760);
 }
 
 /* ljud */
@@ -383,7 +424,7 @@ function tap(){
   if(!$('topplista').hidden)return board(false);
   audio();
   if(G.mode==='start')return start();
-  if(G.mode==='dead'){if(clock-deadAt>.55)start();return}
+  if(G.mode==='dead'){if(clock-deadAt>($('radda').hidden||$('radda').disabled?.55:1.8))start();return}
   const b=G.b;if(b.st!=='orbit')return;
   const v=430+Math.min(G.hops,40)*3;
   b.vx=-Math.sin(b.a)*b.dir*v;b.vy=Math.cos(b.a)*b.dir*v;b.st='fly';b.quick=G.turn<=TAU;
@@ -391,6 +432,12 @@ function tap(){
 }
 function start(){
   fresh('play');cheatPanel(false);$('panel').hidden=$('shop').hidden=$('kasino').hidden=$('topplista').hidden=true;
+  if(!cheating()){ // köpta fördelar och fågelns kraft
+    for(const[k,,p]of FORDEL)if(vald[k]&&money>=p){money-=p;G[k]=1}
+    save('mynt',money);if(kraft('skydd'))G.skydd=1;
+    G.flow=G.flyt?4:kraft('flyt')?2:0;hud();
+  }
+  vald={};
   if(cas.extra&&!cheating()){G.wall+=cas.extra;cas.extra=0;keep();hud()} // bonusstudsar från kasinot
   document.activeElement?.blur()}
 function land(n){
@@ -408,7 +455,10 @@ function land(n){
   G.nodes=G.nodes.filter(m=>m.k>=G.cur-3);
   hud();
 }
-function fall(why){
+function fall(why,slut){
+  if(G.skydd&&!slut&&!G.cheat){ // fallskärmen löser ut
+    G.skydd=0;ateruppta();pops.push({x:G.b.x,y:G.b.y-40,s:'Fallskärm!',t:-.5});return;
+  }
   const b=G.b;b.st='fall';b.vx*=-.25;b.vy=-120;G.mode='dead';deadAt=clock;if(!calm)shake=9;
   tone(300,.45,'triangle',.18,70);
   for(let i=0;i<14;i++)parts.push({x:b.x,y:b.y,vx:rnd(-160,160),vy:rnd(-200,40),t:0,c:BIRDS[pick].belly,r:rnd(2,4)});
@@ -417,7 +467,11 @@ function fall(why){
   $('ttl').textContent=G.score+' poäng';
   $('msg').textContent=G.cheat?why+' Du fuskade, så rundan ger varken rekord eller mynt.':won?'Ny fågel: '+won.n+'!':rec?'Nytt rekord! Bästa flyt ×'+Math.max(1,G.top)+'.':
     !G.score?why+' Sikta med den prickade linjen.':G.score===old?'Exakt lika med rekordet.':why+' '+(old-G.score)+' poäng från rekordet.';
-  if(G.earn)$('msg').textContent+=' Du plockade '+G.earn+' mynt.';
+  if(!G.cheat){
+    const peng=Math.floor(G.score/5*(1+.5*lvl('peng')))-(G.peng||0);G.peng=(G.peng||0)+peng;money+=peng;save('mynt',money);purse();
+    if(G.earn+G.peng)$('msg').textContent+=' Du tjänade '+(G.earn+G.peng)+' mynt.';
+  }
+  raddvy();
   $('go').textContent='Flyg igen';menu();
   if(!G.cheat&&!G.slow&&G.score>topp.basta){topp.basta=G.score;save('topp',topp)}
   sync();
@@ -427,6 +481,15 @@ function autopilot(){
   const b=G.b,n=node(G.cur+1);if(!n||G.turn<.35)return;
   const dx=n.x-b.x,dy=n.y-b.y;
   if(dx*b.vx+dy*b.vy>0&&Math.abs(dx*b.vy-dy*b.vx)<n.r*.4)tap();
+}
+function ateruppta(){
+  const n=node(G.cur);n.left=n.life;G.wall=Math.max(1,G.wall);rescue();
+  for(let i=0;i<22;i++)parts.push({x:G.b.x,y:n.y-n.r,vx:rnd(-170,170),vy:rnd(-200,40),t:0,c:i%2?'#fffaf3':'#f6cf2f',r:rnd(2,4.5)});
+  [523,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.14,f,i*.08));
+}
+function raddvy(){
+  const p=RADDA[G.raddad||0],b=$('radda');b.hidden=G.mode!=='dead'||G.cheat||!p||G.score<10;if(b.hidden)return;
+  b.disabled=money<p;b.innerHTML='Rädda rundan för '+p+' mynt<small>'+(money<p?'Du har bara '+money:'Fortsätt på '+G.score+' poäng')+'</small>';
 }
 function rescue(){const b=G.b;b.st='orbit';b.a=-Math.PI/2;b.trail=[];G.turn=0;G.flow=0;hud();tone(300,.2,'triangle',.12,520)}
 function step(dt){
@@ -446,7 +509,7 @@ function step(dt){
     }
   }else if(b.st==='fly'){
     b.x+=b.vx*dt;b.y+=b.vy*dt;
-    if(!G.cheat)for(const m of G.nodes)if(m.coin&&m.k>G.cur&&Math.hypot(b.x-m.coin.x,b.y-m.coin.y)<26+14*lvl('magnet'))collect(m);
+    if(!G.cheat)for(const m of G.nodes)if(m.coin&&m.k>G.cur&&Math.hypot(b.x-m.coin.x,b.y-m.coin.y)<26+14*lvl('magnet')+(kraft('magnet')?22:0))collect(m);
     const n=G.nodes.find(n=>n.k>G.cur&&Math.hypot(b.x-n.x,b.y-n.y)<=n.r+3);
     if(n)land(n);
     else if(Math.abs(b.x)>198){
@@ -524,7 +587,9 @@ function drawCoin(c,y,k){
     x.fill();
   }
 }
+const svans=(i,f)=>({eld:['#8f0a20','#c8102e','#f2792b','#f6cf2f'][i>>2],sken:['#a45be0','#35b8c4','#3fe0a0','#b8ffe0'][i>>2],guld:(i+Math.floor(clock*12))%3?'#f6cf2f':'#fff3b0'})[wear.svans]||f;
 function clothes(c,el,w){
+  if(w.huvud==='hatt'){c.fillStyle='#2b2026';c.beginPath();c.roundRect(-2,-14,23,4,2);c.fill();c.beginPath();c.roundRect(2,-28,15,15,2);c.fill();c.fillStyle='#c8102e';c.fillRect(2,-18,15,3.6)}
   if(w.hals){
     c.strokeStyle='#2f7d4f';c.lineCap='round';c.lineWidth=5;
     c.beginPath();c.moveTo(1,-5);c.quadraticCurveTo(4,7,17,3);c.stroke();
@@ -564,12 +629,12 @@ function draw(){
   const vila=G.mode==='start'||G.mode==='dead'&&clock-deadAt>.45; // menyn är uppe: bara skogen bakom
   if(!vila)for(const n of G.nodes){const y=n.y+oy;if(y>-90&&y<H+90)drawNode(n,y)}
   if(!G.cheat&&!vila)for(const n of G.nodes)if(n.coin&&n.k>G.cur)drawCoin(n.coin,n.coin.y+oy,n.k);
-  if(G.mode==='play'&&b.st==='orbit'&&(cheats.aim||G.hops<5)){
-    const len=cheats.aim?300:120;
-    x.strokeStyle=sky[2];x.globalAlpha=cheats.aim?.75:.75-G.hops*.13;x.lineWidth=3;x.setLineDash([1,10]);x.beginPath();
+  if(G.mode==='play'&&b.st==='orbit'&&(cheats.aim||kraft('sikte')||G.hops<5)){
+    const lang=cheats.aim||kraft('sikte'),len=lang?300:120;
+    x.strokeStyle=sky[2];x.globalAlpha=lang?.75:.75-G.hops*.13;x.lineWidth=3;x.setLineDash([1,10]);x.beginPath();
     x.moveTo(ox+b.x+b.vx*24,b.y+oy+b.vy*24);x.lineTo(ox+b.x+b.vx*len,b.y+oy+b.vy*len);x.stroke();x.setLineDash([]);x.globalAlpha=1;
   }
-  if(!vila)b.trail.forEach(([p,q],i)=>{x.globalAlpha=i/26;dot(ox+p,q+oy,2+i*.35+G.flow*.25,G.flow>4?BIRDS[pick].belly:'#fffaf3')});x.globalAlpha=1;
+  if(!vila)b.trail.forEach(([p,q],i)=>{x.globalAlpha=i/26;dot(ox+p,q+oy,2+i*.35+G.flow*.25+(wear.svans?1.5:0),svans(i,G.flow>4?BIRDS[pick].belly:'#fffaf3'))});x.globalAlpha=1;
   if(!vila)bird(x,ox+b.x,b.y+oy,b.vx,b.vy,pick,Math.sin(clock*(b.st==='fly'?38:17))*.7,1.05,wear);
   for(const p of parts){x.globalAlpha=1-p.t/1.1;dot(ox+p.x,p.y+oy,p.r,p.c)}
   x.textAlign='center';x.font='800 24px Grandstander,sans-serif';
@@ -585,43 +650,54 @@ function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1
 
 /* meny */
 function menu(){
-  $('birds').innerHTML=BIRDS.map((q,i)=>`<button id="b${i}" aria-pressed="${i===pick}" ${locked(q)?'disabled':''}><canvas width="88" height="80"></canvas>${locked(q)?q.at+' p':q.n}</button>`).join('');
-  document.querySelectorAll('#birds canvas').forEach((c,i)=>{const k=c.getContext('2d');bird(k,44,42,1,0,i,.1,1.6,i===pick?wear:null);
-    if(locked(BIRDS[i])){k.globalCompositeOperation='source-in';k.fillStyle='#d3aba3';k.fillRect(0,0,88,80)}
-    c.parentNode.onclick=()=>{pick=i;save('bird',i);menu();pallen()}});
+  [...$('fordel').children].forEach((b,i)=>{const[k,,p]=FORDEL[i],kvar=money-FORDEL.reduce((a,q)=>a+(q[0]!==k&&vald[q[0]]?q[2]:0),0);if(kvar<p)vald[k]=false;b.disabled=kvar<p;b.setAttribute('aria-pressed',!!vald[k])});
   fill();$('kantal').textContent=cas.spins||'';
-  const nx=BIRDS.find(q=>q.at>best);
-  $('next').textContent='Rekord '+best+(nx?', '+(nx.at-best)+' poäng till '+nx.n.toLowerCase():', alla fåglar upplåsta');
+  raddvy();
 }
 $('pace').innerHTML=PACE.map(q=>`<button>${q[0]}</button>`).join('');
 function paces(){[...$('pace').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pace))}
 [...$('pace').children].forEach((b,i)=>b.onclick=e=>{pace=i;save('pace',i);paces();if(e.detail)b.blur()});
-/* butik */
-function shop(open){$('shop').hidden=!open;$('panel').hidden=open;if(open){cheatPanel(false);wares()}}
-$('slag').innerHTML='<span class="mynt">Guld 1 eller 5</span>'+KIND.slice(1).map(q=>`<span class="mynt" style="--k:${q.c[0]};--m:${q.c[1]}">${q.n} ${q.v}</span>`).join('');
-$('wares').innerHTML=WARES.map(([,n])=>`<button><span>${n}<small></small></span><b></b></button>`).join('');
-function wares(){
-  $('cash').textContent=money+' mynt';
-  const m=$('model').getContext('2d');m.clearRect(0,0,132,120);bird(m,66,68,1,0,pick,.1,2.3,wear);
-  [...$('wares').children].forEach((b,i)=>{
-    const[k,,d,cost,slot]=WARES[i],l=lvl(k),full=l>=cost.length,on=slot&&full&&wear[slot]===k,t=b.lastElementChild;
-    b.querySelector('small').textContent=d+(!slot&&l?', nivå '+l+' av '+cost.length:'');
-    t.className=full?'':'mynt';t.textContent=!full?cost[l]:!slot?'Max':on?'På':'Av';
-    b.disabled=full?!slot:money<cost[l];
-    if(slot&&full)b.setAttribute('aria-pressed',on);
-  });
-}
-
-[...$('wares').children].forEach((b,i)=>b.onclick=e=>{
-  const[k,,,cost,slot]=WARES[i],l=lvl(k);audio();
-  if(l<cost.length){
-    if(money<cost[l])return;
-    money-=cost[l];own[k]=l+1;save('mynt',money);save('kop',own);if(slot)wear[slot]=k;
-    tone(660,.14);tone(990,.3);
-  }else if(slot)wear[slot]=wear[slot]===k?null:k;
-  save('klader',wear);if(G.mode==='start')G.wall=walls();
-  hud();menu();wares();pallen();if(e.detail)b.blur();
+$('fordel').innerHTML=FORDEL.map(q=>`<button><canvas width="88" height="56"></canvas>${q[1]}<br><span class="mynt">${q[2]}</span></button>`).join('');
+[...$('fordel').children].forEach((b,i)=>{
+  const c=b.firstChild.getContext('2d');c.lineCap='round';
+  if(i===0){c.strokeStyle='#35b8c4';c.lineWidth=5;for(const[a,y]of[[4,18],[0,30],[6,42]]){c.beginPath();c.moveTo(a+4,y);c.lineTo(a+22,y);c.stroke()}bird(c,56,31,1,0,0,.1,1.1)}
+  if(i===1){c.fillStyle='#c8102e';c.beginPath();c.arc(44,26,24,Math.PI,0);c.fill();c.fillStyle='#fffaf3';c.beginPath();c.moveTo(36,26);c.quadraticCurveTo(38,8,44,2);c.quadraticCurveTo(50,8,52,26);c.fill();c.strokeStyle='#8a5a34';c.lineWidth=2.5;for(const a of[21,36,52,67]){c.beginPath();c.moveTo(a,27);c.lineTo(44,50);c.stroke()}c.fillStyle='#3a1420';c.beginPath();c.arc(44,50,5,0,TAU);c.fill()}
+  if(i===2){motiv(c,'guld',32,30,1.15);motiv(c,'guld',56,30,1.15)}
+  b.onclick=e=>{const k=FORDEL[i][0];vald[k]=!vald[k];audio();tone(vald[k]?784:392,.1);menu();if(e.detail)b.blur()};
 });
+$('radda').onclick=()=>{
+  const p=RADDA[G.raddad||0];if(G.mode!=='dead'||G.cheat||!p||money<p)return;
+  audio();money-=p;save('mynt',money);G.raddad=(G.raddad||0)+1;G.mode='play';$('panel').hidden=true;ateruppta();$('radda').hidden=true;$('radda').blur();
+};
+/* butik */
+let flik=0;
+function shop(open){$('shop').hidden=!open;$('panel').hidden=open;if(open){cheatPanel(false);$('shop').scrollTop=0;wares()}else menu()}
+[...$('flikar').children].forEach((b,i)=>b.onclick=()=>{flik=i;$('shop').scrollTop=0;wares()});
+function kop(p){if(money<p)return false;money-=p;save('mynt',money);purse();tone(660,.14);tone(990,.3);return true}
+function wares(){
+  const v=$('varor'),span=(t,c)=>{const e=document.createElement('span');e.textContent=t;if(c)e.className=c;return e};
+  $('cash').textContent=tal(money);
+  const m=$('model').getContext('2d');m.clearRect(0,0,132,120);bird(m,66,72,1,0,pick,.1,2.2,wear);
+  [...$('flikar').children].forEach((b,i)=>b.setAttribute('aria-selected',i===flik));
+  v.className=flik===1?'rad':'rut';
+  const kort=(rita,namn,text,steg,pris,vald,av,klick)=>{
+    const b=document.createElement('button');
+    if(rita){const c=document.createElement('canvas');c.width=224;c.height=160;rita(c.getContext('2d'));b.append(c)}
+    const t=document.createElement('span'),n=document.createElement('strong');n.textContent=namn;t.append(n);if(text){const e=document.createElement('small');e.textContent=text;t.append(e)}
+    if(steg){const e=span('','steg');for(let i=0;i<steg[1];i++)e.append(Object.assign(document.createElement('i'),{className:i<steg[0]?'fylld':''}));t.append(e)}
+    b.append(t,span(pris,'pris'+(/^[\d\s]+$/.test(pris)?' mynt':'')));if(vald!==null)b.setAttribute('aria-pressed',vald);b.disabled=av;
+    b.onclick=()=>{audio();klick();if(G.mode==='start')G.wall=walls();hud();pallen();wares()};return b};
+  if(flik===0)v.replaceChildren(...BIRDS.map((q,i)=>{
+    const har=!locked(q);
+    return kort(c=>{bird(c,108,92,1,0,i,.1,3.1,i===pick?wear:null);if(!har&&!q.pris){c.globalCompositeOperation='source-in';c.fillStyle='#d3aba3';c.fillRect(0,0,224,160)}},q.n,q.d,null,
+      i===pick?'Vald':har?'Välj':q.pris?tal(q.pris):q.at+' i rekord',i===pick,!har&&(!q.pris||money<q.pris),()=>{if(!har){if(!kop(q.pris))return;own['b'+i]=1;save('kop',own)}pick=i;save('bird',i)})}));
+  if(flik===1)v.replaceChildren(...WARES.filter(q=>!q[4]).map(([k,n,d,cost])=>{const l=lvl(k),full=l>=cost.length;
+    return kort(null,n,d,[l,cost.length],full?'Max':tal(cost[l]),null,full||money<cost[l],()=>{if(kop(cost[l])){own[k]=l+1;save('kop',own)}})}));
+  if(flik===2)v.replaceChildren(...WARES.filter(q=>q[4]).map(([k,n,,[p],slot])=>{const har=lvl(k)>0,on=har&&wear[slot]===k;
+    return kort(c=>{if(slot==='svans'){const f=wear.svans;wear.svans=k;for(let i=0;i<16;i++){c.globalAlpha=.25+i/20;c.fillStyle=svans(i,'');c.beginPath();c.arc(10+i*7,116-i*1.6-Math.sin(i/4)*8,4+i*.8,0,TAU);c.fill()}c.globalAlpha=1;wear.svans=f}
+      bird(c,slot==='svans'?146:108,92,1,slot==='svans'?-.15:0,pick,.1,slot==='svans'?2.5:3,{[slot]:k})},n,'',null,har?on?'På':'Av':tal(p),on,!har&&money<p,()=>{if(!har){if(!kop(p))return;own[k]=1;save('kop',own);wear[slot]=k}else wear[slot]=on?null:k;save('klader',wear)})}));
+  $('slag').textContent=['Fågelns kraft gäller i varje runda du flyger med den.','Förbättringarna gäller alltid, med alla fåglar.','Tryck för att ta på eller av det du äger.'][flik];
+}
 $('shopen').onclick=e=>{shop(true);if(!e.detail)$('back').focus()};
 $('back').onclick=e=>{shop(false);if(!e.detail)$('shopen').focus()};
 const MOTOR=(()=>{
@@ -700,6 +776,7 @@ if(!cas.v5){ // från trehjulsslotten: lös in potten och halvöppnade bon så a
   if(t){money+=t;save('mynt',money)}
   delete cas.pott;delete cas.raid;delete cas.bet;cas.v5=1;keep();
 }
+if(!load('nollad-1',false)){money=0;save('mynt',0);cas.spins=Math.min(FULL,cas.spins);keep();save('nollad-1',true)} // 24 dec 2026: alla börjar om på noll
 if(!INS.includes(cas.ins))cas.ins=10;
 const studsOrd=n=>n+(n>1?' studsar':' studs');
 const gratis=()=>cas.ins===10&&!cas.xtra&&cas.spins>0,kostar=()=>gratis()?0:cas.ins*(cas.xtra?2:1);
@@ -1059,7 +1136,7 @@ $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261224153952';
+const VER='20261224154529';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
@@ -1074,12 +1151,13 @@ $('cheats').innerHTML=CHEATS.map(([,n,d])=>`<button><span>${n}<small>${d}</small
 function cheatRows(){[...$('cheats').children].forEach((b,i)=>{const on=!!cheats[CHEATS[i][0]];b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'På':'Av'})}
 [...$('cheats').children].forEach((b,i)=>b.onclick=e=>{
   const k=CHEATS[i][0];cheats[k]=!cheats[k];save('cheats',cheats);cheatRows();hud();
-  if(k==='birds'){if(locked(BIRDS[pick])){pick=0;save('bird',0)}menu()}
+  if(k==='birds'&&locked(BIRDS[pick])){pick=0;save('bird',0)}
+  hud();menu();pallen();
   if(e.detail)b.blur();
 });
 $('fusk').onclick=e=>{cheatPanel($('cheat').hidden);if(e.detail)$('fusk').blur()};
-$('stop').onclick=()=>{cheatPanel(false);if(G.mode==='play')fall('Rundan avslutad.')};
-$('clean').onclick=e=>{for(const[k]of CHEATS)if(k!=='birds')cheats[k]=false;save('cheats',cheats);cheatRows();hud();if(!e.detail)$('go').focus()};
+$('stop').onclick=()=>{cheatPanel(false);if(G.mode==='play')fall('Rundan avslutad.',true)};
+$('clean').onclick=e=>{for(const[k]of CHEATS)cheats[k]=false;save('cheats',cheats);if(!akta(BIRDS[pick])){pick=0;save('bird',0)}cheatRows();hud();menu();pallen();if(!e.detail)$('go').focus()};
 cheatRows();
 function snd(){$('snd').textContent=sound?'Ljud på':'Ljud av';$('snd').setAttribute('aria-pressed',sound)}
 $('snd').onclick=()=>{sound=!sound;save('sound',sound);snd();$('snd').blur();audio();tone(660)};
