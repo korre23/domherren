@@ -1222,7 +1222,7 @@ const DB='https://domherren-d932a-default-rtdb.europe-west1.firebasedatabase.app
 const topp={id:Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>(v%36).toString(36)).join(''),namn:'',basta:0,skickat:'',...load('topp',{})};
 save('topp',topp);
 // engångsgåvor: [spelarens id, märke, mynt]
-for(const[id,m,n]of[['1ruysuiegzjs','gava-a',2000]])if(topp.id===id&&!load(m,false)){save(m,true);money+=n;save('mynt',money)}
+for(const[id,m,n]of[['1ruysuiegzjs','gava-a',2000],['1ruysuiegzjs','gava-b',800]])if(topp.id===id&&!load(m,false)){save(m,true);money+=n;save('mynt',money)}
 let rader=load('rader',[]),toppfel='',synkar=false,igen=false;
 async function sync(){
   if(!DB)return;
@@ -1269,7 +1269,7 @@ $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261224164423';
+const VER='20261224211153';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
