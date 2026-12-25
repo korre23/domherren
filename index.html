@@ -68,7 +68,7 @@ body:has(#kasino:not([hidden])) #fusk{visibility:hidden}
 #kasino::after{content:"";position:fixed;inset:auto 0 0;height:10vh;background:var(--snow)}
 #spel{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;align-items:center;gap:10px}
 @media(max-width:374px){#spel{grid-template-columns:minmax(0,1fr) auto 74px!important;gap:7px!important}#insats{grid-template-columns:40px 46px 40px!important}#insats button{width:40px!important;height:40px!important}#snurra{width:74px!important;height:74px!important;font-size:16px!important}#kopknapp{font-size:15px!important}}
-body:has(.kblad:not([hidden])) #snd{visibility:hidden}
+body:has(.kblad:not([hidden])) :is(#snd,#fusk,#purse){visibility:hidden}
 #kopknapp{min-height:60px;padding:4px 6px 0;border-radius:20px;background:#f6cf2f;font-size:16px;font-weight:800;line-height:1.1}
 #insats{display:grid;grid-template-columns:44px 66px 44px;align-items:center;height:60px;padding:0 4px;border-radius:30px;background:#f6ded3}
 #insats button{width:44px;height:44px;padding:3px 0 0;border-radius:50%;background:var(--snow);font-size:24px;font-weight:800;line-height:1}
@@ -83,6 +83,15 @@ body:has(.kblad:not([hidden])) #snd{visibility:hidden}
 #lagen button{min-height:44px;padding:4px 4px 0;border-radius:22px;background:#f6ded3;font-size:15px}
 #lagen button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
 #kasino #kvar{margin:7px 0 0;font-size:13px;line-height:1.2}
+#kontoknapp{width:100%;min-height:46px;margin-top:12px;padding:4px 14px 0;border-radius:23px;background:#f6ded3;font-size:16px}
+#konto p{margin:6px 0 0;font-size:16px;line-height:1.4}
+#konto[hidden],#konto [hidden]{display:none!important}
+#kodvisa{margin-top:12px;padding:16px 10px 12px;border-radius:20px;background:#3a1420;color:#ffd75e;font-size:clamp(25px,7.6vw,34px);font-weight:800;letter-spacing:1px;line-height:1.1;text-align:center;user-select:text;-webkit-user-select:text}
+#kodform{display:flex;gap:8px;margin-top:12px}
+#kod{flex:1;height:50px;padding:4px 16px 0;border:2px solid #3a1420;border-radius:25px;background:#fff;color:#3a1420;font:inherit;user-select:text;-webkit-user-select:text}
+#kodform button,#kodkop,#kodny{min-height:50px;padding:4px 20px 0;border-radius:25px;background:#f6cf2f;font-weight:800}
+#kodkop,#kodny{width:100%;margin-top:10px}
+#kasopen:focus{outline-offset:2px}
 .kblad{position:fixed;inset:0;z-index:3;overflow-y:auto;touch-action:pan-y;padding:22px max(18px,calc(50% - 220px)) 24px;background:var(--snow);text-align:left}
 .kblad h3{margin:0;font-size:34px;font-weight:800;line-height:1.05;color:var(--red)}
 .kblad h4{margin:18px 0 0;font-size:19px;font-weight:800;line-height:1.2}
@@ -284,7 +293,19 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
   <p id="toppmsg" aria-live="polite"></p>
   <button id="delab" hidden>Dela ditt resultat</button>
   <p id="toppregler"></p>
+  <button id="kontoknapp">Spela på flera enheter</button>
   <button id="toppback">Tillbaka</button>
+</section>
+<section id="konto" class="kblad" aria-labelledby="kot" hidden>
+  <h3 id="kot">Spela på flera enheter</h3>
+  <p id="kontotext"></p>
+  <div id="kodvisa" hidden></div>
+  <button id="kodkop" hidden>Kopiera koden</button>
+  <button id="kodny">Visa min kod</button>
+  <div id="kodin"><h4>Har du en kod från en annan enhet?</h4><p>Skriv in den här. Mynt och köp från båda enheterna slås ihop.</p>
+  <form id="kodform"><input id="kod" aria-label="Kod" placeholder="abcd efgh ijkl" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required><button>Koppla</button></form></div>
+  <p id="kontomsg" aria-live="polite"></p>
+  <button class="ut">Tillbaka</button>
 </section>
 <section id="kasino" aria-labelledby="kst" hidden>
   <canvas id="scen" aria-hidden="true"></canvas>
@@ -497,6 +518,7 @@ const note=i=>440*2**(PENTA[Math.min(i,9)]/12);
 
 /* spelet */
 function tap(){
+  if(!$('konto').hidden)return;
   if(!$('cheat').hidden)return cheatPanel(false);
   if(radtid>0)return;
   if(!$('shop').hidden)return shop(false);
@@ -1262,15 +1284,55 @@ const dagnr=(t=Date.now())=>new Intl.DateTimeFormat('sv-SE',{...tidzon,year:'2-d
 const kvarIdag=()=>{const[h,m]=new Intl.DateTimeFormat('sv-SE',{...tidzon,hour:'2-digit',minute:'2-digit',hour12:false}).format(Date.now()).split(':').map(Number),q=1440-h*60-m;return q>=60?Math.floor(q/60)+' h '+q%60+' min':q+' min'};
 let dag=load('dag',{d:'',n:0,bast:0,sk:''}),dagar=load('dagar',{}),lista=null; // dag = mina försök, dagar = allas resultat per dag
 function idag(){const d=dagnr();if(dag.d!==d&&!(G?.tav&&G.mode==='play')){dag={d,n:0,bast:0,sk:''};save('dag',dag)}return dag}
-const mittKort=topp.id.slice(0,5),kort=q=>q.dag?q.id.slice(7):q.id.slice(0,5);
+let mittKort=topp.id.slice(0,5);const kort=q=>q.dag?q.id.slice(7):q.id.slice(0,5);
 const dagslista=(d=dagnr())=>dagar[d]||[];
 const vinnare=()=>dagslista(dagnr(Date.now()-864e5))[0]||null; // gårdagens vinnare bär kronan
 const visad=()=>{const l=lista||(dagslista().length||idag().n?'dag':'topp');return l==='dag'?{dag:true,l:dagslista()}:{dag:false,l:rader}};
+/* konto på flera enheter: allt sparas under en hemlig kod, och ändringar på två enheter räknas ihop */
+let konto=load('konto',null); // {k: koden, v: version, bas: läget när vi senast var överens}
+const MARKEN=['nollad-1','gava-a','gava-b'];
+const ord=o=>Object.fromEntries(Object.entries(o||{}).filter(q=>q[1]!=null).sort((a,b)=>a[0]<b[0]?-1:1));
+const samla=()=>({mynt:money,rek:best,fagel:pick,kop:ord(own),stil:ord(wear),id:topp.id,namn:topp.namn,basta:topp.basta,spins:cas.spins,at:cas.spins>=FULL?0:cas.at,studs:cas.extra,
+  dag:{d:dag.d,n:dag.n,bast:dag.bast},vunna:load('vunna',[]).slice().sort(),marken:MARKEN.filter(m=>load(m,false))});
+const lika=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const union=(a,b)=>[...new Set([...a,...b])].sort();
+const mest=(a,b)=>{const o={...a};for(const k in b)o[k]=Math.max(o[k]||0,b[k]);return ord(o)};
+// f = det andra enheten sparat, n = här nu, b = gemensamt utgångsläge
+function slaihop(f,n,b){
+  const plus=k=>Math.max(0,f[k]+n[k]-b[k]),valj=k=>lika(n[k],b[k])?f[k]:n[k];
+  const dg=f.dag.d===n.dag.d?{d:f.dag.d,n:Math.min(FORSOK,f.dag.n+n.dag.n-(b.dag.d===n.dag.d?b.dag.n:0)),bast:Math.max(f.dag.bast,n.dag.bast)}:f.dag.d>n.dag.d?f.dag:n.dag;
+  return{mynt:plus('mynt'),rek:Math.max(f.rek,n.rek),fagel:valj('fagel'),kop:mest(f.kop,n.kop),stil:valj('stil'),id:f.id,namn:valj('namn'),basta:Math.max(f.basta,n.basta),
+    spins:Math.min(plus('spins'),Math.max(FULL,f.spins,n.spins)),at:Math.max(f.at,n.at),studs:plus('studs'),dag:dg,vunna:union(f.vunna,n.vunna),marken:union(f.marken,n.marken)};
+}
+function tillampa(q){
+  money=q.mynt;save('mynt',money);best=Math.max(120,q.rek);save('best',best);own=q.kop;save('kop',own);wear=q.stil;save('klader',wear);pick=q.fagel;save('bird',pick);
+  Object.assign(topp,{id:q.id,namn:q.namn,basta:q.basta});save('topp',topp);mittKort=topp.id.slice(0,5);
+  Object.assign(cas,{spins:q.spins,at:q.at||Date.now(),extra:q.studs});keep();
+  if(!lika([dag.d,dag.n,dag.bast],[q.dag.d,q.dag.n,q.dag.bast])){dag={...q.dag,sk:''};save('dag',dag)}
+  save('vunna',q.vunna);for(const m of q.marken)save(m,true);
+  if(G&&G.mode!=='play'){if(G.mode==='start')G.wall=walls();hud();menu();if(!$('shop').hidden)wares()}
+}
+const hamta=async k=>{const s=await fetch(DB+'/konto/'+k+'.json',{cache:'no-store'});if(!s.ok)throw Error('nekad');const q=await s.json();return q&&{v:q.v,s:JSON.parse(q.s)}};
+const lagra=async(k,v,q)=>{const s=await fetch(DB+'/konto/'+k+'.json',{method:'PUT',keepalive:true,body:JSON.stringify({v,s:JSON.stringify(q),tid:{'.sv':'timestamp'}})});if(!s.ok)throw Error('nekad')};
+let kontojobb=false,kontofel='';
+async function kontosynk(){
+  if(!konto||kontojobb||!DB||G.mode==='play')return;
+  kontojobb=true;const mitt=konto;
+  try{
+    const f=await hamta(konto.k);if(konto!==mitt||G.mode==='play')return;
+    if(!f)throw Error('nekad');
+    if(f.v!==konto.v){const nytt=slaihop(f.s,samla(),konto.bas);tillampa(nytt);konto.v=f.v;konto.bas=f.s;save('konto',konto)}
+    const nu=samla();
+    if(!lika(nu,konto.bas)){await lagra(konto.k,konto.v+1,nu);konto.v++;konto.bas=nu;save('konto',konto)}
+    kontofel='';
+  }catch(e){kontofel=e.message==='nekad'?'Kontot svarar inte som det ska just nu.':'Ingen kontakt, kontot uppdateras när du har nät.'}
+  finally{kontojobb=false}
+}
 let rader=load('rader',[]),toppfel='',synkar=false,igen=false;
 async function sync(){
   if(!DB)return;
   if(synkar){igen=true;return}
-  synkar=true;toppfel='';const d=dag,d0=dagnr(),d1=dagnr(Date.now()-6e5);
+  synkar=true;toppfel='';await kontosynk();const d=dag,d0=dagnr(),d1=dagnr(Date.now()-6e5);
   try{
     const vill=topp.namn+'|'+topp.basta;
     if(topp.namn&&topp.basta&&vill!==topp.skickat){
@@ -1285,7 +1347,7 @@ async function sync(){
       d.sk=dvill;if(d===dag)save('dag',dag);
     }
     const s=await fetch(DB+'/topp.json');if(!s.ok)throw Error('nekad');
-    const alla=Object.entries(await s.json()||{}).map(([id,q])=>({id,namn:String(q.namn),poang:+q.poang||0,tid:+q.tid||0,dag:/^d\d{6}/.test(id)})).sort((a,b)=>b.poang-a.poang||a.tid-b.tid);
+    const alla=Object.entries(await s.json()||{}).map(([id,q])=>({id,namn:String(q.namn),poang:+q.poang||0,tid:+q.tid||0,dag:/^d\d{6}/.test(id)})).filter(q=>q.namn!=='-').sort((a,b)=>b.poang-a.poang||a.tid-b.tid);
     rader=alla.filter(q=>!q.dag);save('rader',rader.slice(0,50));
     dagar={};for(const q of alla)if(q.dag)(dagar[q.id.slice(1,7)]??=[]).push(q);
     save('dagar',Object.fromEntries(Object.entries(dagar).sort().slice(-3)));prisutdelning();
@@ -1371,18 +1433,48 @@ function visaVinst(n,ant,l){
 $('vinstkort').querySelector('button').onclick=()=>{audio();$('vinstkort').hidden=true;tone(988,.12);tone(1319,.3,'triangle',.16,1319,.1);hud();menu()};
 function board(open){$('topplista').hidden=!open;$('panel').hidden=open;if(open){cheatPanel(false);$('namn').value=topp.namn;toppvy();sync()}}
 $('pall').onclick=$('toppknapp').onclick=e=>{board(true);if(!e.detail)$('toppback').focus()};
+/* sidan där man kopplar enheter */
+const kodtext=k=>k.match(/.{4}/g).join(' ');
+function kontovy(msg){
+  $('kontotext').textContent=konto?'Den här enheten är kopplad. Skriv in koden på nästa enhet, så delar de mynt, köp, rekord och tävlingsförsök.':'Med en kod får din telefon och dator samma konto, med samma mynt, köp, rekord och tävlingsförsök.';
+  $('kodvisa').hidden=$('kodkop').hidden=!konto;if(konto)$('kodvisa').textContent=kodtext(konto.k);
+  $('kodny').hidden=!!konto;$('kodin').hidden=!!konto;$('kontomsg').textContent=msg??(konto?(kontofel||'Ge inte koden till någon annan. Den som har den kan använda ditt konto.'):'');
+}
+$('kontoknapp').onclick=()=>{$('konto').hidden=false;$('konto').scrollTop=0;$('topplista').hidden=true;kontovy()};
+$('konto').querySelector('.ut').onclick=()=>{$('konto').hidden=true;$('topplista').hidden=false;$('namn').value=topp.namn;toppvy()};
+$('kodny').onclick=async()=>{
+  const b=$('kodny');if(!topp.namn)return kontovy('Skriv först ditt namn på topplistan.');b.disabled=true;kontovy('Skapar koden …');
+  const k=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>'abcdefghjkmnpqrstuvwxyz23456789+'.charAt(v&31).replace('+','7')).join(''),nu=samla(); // utan tecken som är lätta att blanda ihop
+  try{await lagra(k,1,nu);konto={k,v:1,bas:nu};save('konto',konto);kontovy()}
+  catch(e){kontovy(e.message==='nekad'?'Databasen tillåter inte konton än. Reglerna i Firebase behöver uppdateras.':'Ingen kontakt, försök igen när du har nät.')}
+  b.disabled=false;
+};
+$('kodkop').onclick=async()=>{const b=$('kodkop');try{await navigator.clipboard.writeText(kodtext(konto.k));b.textContent='Kopierad'}catch{b.textContent='Markera koden och kopiera'}setTimeout(()=>{b.textContent='Kopiera koden'},2000)};
+$('kodform').onsubmit=async e=>{
+  e.preventDefault();const k=$('kod').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(k.length!==12)return kontovy('Koden har tolv tecken.');
+  const b=e.target.querySelector('button');b.disabled=true;kontovy('Kopplar …');
+  try{
+    const f=await hamta(k);if(!f){kontovy('Koden finns inte. Kontrollera att den är rätt skriven.');return}
+    const nu=samla(),gammal={...topp},gdag={...dag},tom={...nu,mynt:0,spins:nu.spins,studs:0,fagel:nu.fagel,dag:{d:nu.dag.d,n:0,bast:0}}; // allt som tjänats här läggs till, utseende och namn följer kontot
+    tillampa(slaihop(f.s,nu,tom));konto={k,v:f.v,bas:f.s};save('konto',konto);
+    if(gammal.id!==topp.id)for(const[id,p]of[[gammal.id,gammal.namn&&gammal.skickat?gammal.basta:0],['d'+gdag.d+gammal.id.slice(0,5),gdag.sk?gdag.bast:0]])if(p) // den gamla platsen på listan göms
+      await fetch(DB+'/topp/'+id+'.json',{method:'PUT',body:JSON.stringify({namn:'-',poang:p,tid:{'.sv':'timestamp'}})}).catch(()=>{});
+    topp.skickat='';save('topp',topp);await sync();kontovy('Klart! Du spelar nu som '+topp.namn+' med '+tal(money)+' mynt.');tone(784,.2);tone(1175,.35,'triangle',.16,1175,.12);
+  }catch(x){kontovy(x.message==='nekad'?'Databasen tillåter inte konton än. Reglerna i Firebase behöver uppdateras.':'Ingen kontakt, försök igen när du har nät.')}
+  finally{b.disabled=false}
+};
 $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261225112614';
+const VER='20261225154527';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
   try{const s=await fetch('version.txt',{cache:'no-cache'});if(s.ok&&(await s.text()).trim()!==VER)$('ny').hidden=false}catch{}
 }
 $('ny').onclick=()=>location.reload();
-document.addEventListener('visibilitychange',nytt);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)kontosynk();else nytt()});
 setInterval(nytt,60000);
 /* fusk */
 function cheatPanel(open){$('cheat').hidden=!open;$('fusk').setAttribute('aria-expanded',open);$('stop').hidden=G.mode!=='play'}
@@ -1403,7 +1495,7 @@ $('snd').onclick=()=>{sound=!sound;save('sound',sound);snd();$('snd').blur();aud
 $('go').onclick=()=>{audio();if(G.mode!=='play')start()};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 addEventListener('pointerup',audio);
-addEventListener('keydown',e=>{if(e.code==='Escape'&&radtid>0)return erbjudslut();if(e.code==='Escape'&&$('cheat').hidden&&!$('shop').hidden)return shop(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('kasino').hidden)return casino(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('topplista').hidden)return board(false);if(e.code==='Escape'&&!$('cheat').hidden)return cheatPanel(false);if(e.repeat||!['Space','Enter','ArrowUp'].includes(e.code)||e.target.closest?.('button,input'))return;e.preventDefault();tap()});
+addEventListener('keydown',e=>{if(e.code==='Escape'&&radtid>0)return erbjudslut();if(e.code==='Escape'&&$('cheat').hidden&&!$('shop').hidden)return shop(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('kasino').hidden)return casino(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('topplista').hidden)return board(false);if(e.code==='Escape'&&!$('cheat').hidden)return cheatPanel(false);if(e.repeat||!['Space','Enter','ArrowUp'].includes(e.code)||e.target.closest?.('button,input,.kblad'))return;e.preventDefault();tap()});
 addEventListener('resize',size);
 function boot(d){size();fresh('start');if(d?.G?.mode==='play'){G=d.G;tav=!!G.tav;G.wall??=walls();G.earn??=0;hud();$('panel').hidden=true}menu();paces();snd();toppvy();sync();requestAnimationFrame(loop)}
 const hot=window.claude?.hot;
