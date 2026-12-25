@@ -541,6 +541,7 @@ function fall(why,slut){
     const peng=Math.floor(G.score/5*(1+.5*lvl('peng')))-(G.peng||0);G.peng=(G.peng||0)+peng;money+=peng;save('mynt',money);purse();
     if(G.earn+G.peng)$('msg').textContent+=' Du tjänade '+(G.earn+G.peng)+' mynt.';
   }
+  if(G.slow&&!G.cheat&&G.score>topp.basta)$('msg').textContent='Rundan räknas inte på topplistan, för du flög på Lugn.'+(G.earn+G.peng?' Du tjänade '+(G.earn+G.peng)+' mynt.':'');
   raddvy();
   $('go').textContent='Flyg igen';menu();
   if(!G.cheat&&!G.slow&&G.score>topp.basta){topp.basta=G.score;save('topp',topp)}
@@ -1269,7 +1270,7 @@ $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261224211153';
+const VER='20261225104707';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
