@@ -163,7 +163,7 @@ body:has(.kblad:not([hidden])) #snd{visibility:hidden}
 #panel>h1{margin-top:auto;padding:0 12px;font-size:clamp(40px,min(8vh,14vw),64px);line-height:1;color:inherit}
 #panel>#msg{margin:4px auto 0;padding:0 24px;max-width:350px;min-height:1.35em;font-size:16px;line-height:1.35}
 #panel>h1,#panel>#msg{text-shadow:0 0 6px var(--luft,#f3c1b5),0 0 6px var(--luft,#f3c1b5),0 0 12px var(--luft,#f3c1b5)}
-@media(max-height:700px){#panel{padding-top:58px}#pall .p1 .stam{padding-bottom:46px!important}#pall .p2 .stam{padding-bottom:30px!important}#pall .p3 .stam{padding-bottom:22px}#panel>#msg{font-size:15px}}
+@media(max-height:700px){#panel{padding-top:58px}.val button{min-height:36px}#pall .p1 .stam{padding-bottom:46px!important}#pall .p2 .stam{padding-bottom:30px!important}#pall .p3 .stam{padding-bottom:22px}#panel>#msg{font-size:15px}}
 #ny{align-self:center;min-height:44px;margin-top:8px;padding:4px 18px 0;border-radius:22px;background:var(--red);color:#fff;font-size:15px}
 #ny[hidden],#pall[hidden]{display:none}
 #pall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;width:calc(100% - 40px);margin:10px auto 0;padding:0;background:none;color:#3a1420}
@@ -185,6 +185,25 @@ body:has(#panel:not([hidden])) #cheat{z-index:2}
 body:has(#panel:not([hidden])) #purse{top:18px;right:auto;left:50%;transform:translateX(-50%)}
 #shop[hidden],#panel[hidden],#kasino[hidden],#kasino [hidden]{display:none}
 #toppknapp{width:100%;min-height:44px;padding:4px 14px 0;border-radius:22px;background:none;font-size:15px;line-height:1.2}
+#flyg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+#tavla{min-height:60px;padding:5px 8px 0;border-radius:30px;background:#f6cf2f;font-size:23px;font-weight:800;line-height:1.05}
+#tavla small{display:block;font-size:13px;font-weight:600}
+#tavla:disabled{background:#f6ded3;color:#6d4a50;cursor:default}
+#dela,#delab{width:100%;min-height:48px;margin-bottom:8px;padding:4px 14px 0;border-radius:24px;background:#3a1420;color:#fffaf3;font-size:17px;font-weight:800}
+#delab{margin:12px 0 0}
+#dela[hidden],#delab[hidden],.val[hidden]{display:none}
+.val{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:210px;margin:8px auto 0;border-radius:20px;background:rgba(255,250,243,.6);color:#3a1420}
+.val button{min-height:40px;padding:4px 6px 0;border-radius:20px;background:none;font-size:15px;line-height:1}
+.val button[aria-pressed=true]{background:#3a1420;color:#fffaf3}
+#topplista .val{width:100%;margin-top:12px;background:#f6ded3}
+#topplista .val button{min-height:44px}
+#vinstkort{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:24px;background:rgba(40,12,20,.8);text-align:center}
+#vinstkort[hidden]{display:none}
+#vinstkort div{width:min(340px,100%);padding:20px 22px 20px;border-radius:28px;background:var(--snow);color:#3a1420}
+#vinstkort canvas{width:210px;height:150px}
+#vinstkort h2{margin:0;font-size:34px;font-weight:800;line-height:1.05;color:var(--red)}
+#vinstkort p{margin:8px 0 16px;font-size:18px;line-height:1.35}
+#vinstkort button{width:100%;min-height:54px;padding-top:4px;border-radius:27px;background:#f6cf2f;font-size:20px;font-weight:800}
 #toppknapp.ropa{margin-bottom:8px;background:#f6cf2f}
 #toppknapp[hidden],#topplista[hidden]{display:none}
 #topplista{position:fixed;left:50%;bottom:max(20px,5vh);transform:translateX(-50%);width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);overflow-y:auto;touch-action:pan-y;padding:20px 20px 18px;border-radius:26px;background:var(--snow);color:#3a1420}
@@ -226,11 +245,13 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
   <h1 id="ttl">Domherren</h1>
   <p id="msg">Tryck för att flyga till nästa klase. Tryck igen i luften för att rädda en miss.</p>
   <button id="ny" hidden>Ny version finns, tryck för att uppdatera</button>
+  <div class="val" id="val1" role="group" aria-label="Välj lista" hidden><button>Rekord</button><button>I dag</button></div>
   <button id="pall" hidden></button>
   <div id="ark">
     <button id="toppknapp" hidden>Topplista</button>
     <button id="radda" hidden></button>
-    <button id="go">Flyg</button>
+    <button id="dela" hidden>Dela resultatet</button>
+    <div id="flyg"><button id="go">Flyg</button><button id="tavla">Tävla</button></div>
     <div id="row"><button id="shopen">Butik</button><button id="kasopen">Kasino <b id="kantal"></b></button></div>
     <button id="clean" hidden>Stäng av fusket och få mynt</button>
     <p id="next">Köp till nästa runda</p>
@@ -247,6 +268,7 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
   <p id="far"></p>
   <button id="nejtack">Nej tack</button>
 </section>
+<section id="vinstkort" role="dialog" aria-labelledby="vkt" hidden><div><canvas width="420" height="300" aria-hidden="true"></canvas><h2 id="vkt">Du vann!</h2><p></p><button>Hämta mynten</button></div></section>
 <section id="shop" aria-labelledby="sht" hidden>
   <div id="shophead"><canvas id="model" width="132" height="120" aria-hidden="true"></canvas><h2 id="sht">Butik</h2><p id="cash" class="mynt" aria-live="polite"></p></div>
   <div id="flikar" role="tablist"><button role="tab">Fåglar</button><button role="tab">Förbättringar</button><button role="tab">Stil</button></div>
@@ -257,9 +279,11 @@ h1{margin:0;font-size:42px;font-weight:800;line-height:1.05;color:var(--red)}
 <section id="topplista" aria-labelledby="tlt" hidden>
   <h2 id="tlt">Topplista</h2>
   <form id="namnform"><label for="namn">Ditt namn på listan</label><input id="namn" maxlength="12" autocomplete="nickname" required><button>Spara</button></form>
+  <div class="val" id="val2" role="group" aria-label="Välj lista"><button>Rekord</button><button>I dag</button></div>
   <ol id="rader"></ol>
   <p id="toppmsg" aria-live="polite"></p>
-  <p>Fusk och Lugn hastighet räknas inte.</p>
+  <button id="delab" hidden>Dela ditt resultat</button>
+  <p id="toppregler"></p>
   <button id="toppback">Tillbaka</button>
 </section>
 <section id="kasino" aria-labelledby="kst" hidden>
@@ -335,7 +359,7 @@ const CHEATS=[
   ['auto','Autopilot','Fågeln hoppar själv'],
   ['birds','Alla fåglar','Rundan räknas som fusk om du inte äger fågeln']];
 const akta=q=>q.pris?!!own['b'+BIRDS.indexOf(q)]:best>=q.at,locked=q=>!cheats.birds&&!akta(q); // äkta = upplåst på riktigt
-const kraft=k=>BIRDS[pick].k===k;
+const kraft=k=>!tav&&BIRDS[pick].k===k;
 const cheating=()=>CHEATS.some(([k])=>k!=='birds'&&cheats[k])||!akta(BIRDS[pick]);
 const WALLS=3; // studsar mot björkarna per runda, fler går att köpa
 // butik: nyckel, namn, beskrivning, pris per nivå, plats för kläder
@@ -367,29 +391,35 @@ const KIND=[null,
   {n:'Frost',v:3,odds:.14,r:10,c:['#2f6f9c','#a9dcf2','#ffffff'],wave:'sine',gap:.08,notes:[1319,1976]},
   {n:'Ametist',v:10,odds:.05,r:12,c:['#43206e','#a45be0','#f0dcff'],wave:'triangle',gap:.075,notes:[659,831,988,1319]},
   {n:'Norrsken',v:50,odds:.015,r:15,c:['#0b4a45','#3fe0a0','#fffaf3'],wave:'triangle',gap:.085,notes:[523,659,784,1047,1319,1568,2093]}];
-const lvl=k=>own[k]||0,vingar=()=>1+lvl('ving'),walls=()=>WALLS+lvl('studs')+(kraft('studs')?1:0);
+const lvl=k=>own[k]||0,niv=k=>tav?0:lvl(k),vingar=()=>1+niv('ving'),walls=()=>WALLS+niv('studs')+(kraft('studs')?1:0);
 let G,W,H,S,ox,parts=[],pops=[],shake=0,deadAt=0,last=0,clock=0,sky=SKY[0];
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{const p=hex(a),q=hex(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-const rnd=(a,b)=>a+Math.random()*(b-a);
+/* tävlingen: samma bana för alla och varje dag, utan köp och krafter */
+let tav=false,R=Math.random;
+const BANA=7311,FORSOK=3,POTT=100; // banans nummer, försök per dag, mynt i potten per deltagare
+const banslump=()=>{let t=G.rs=G.rs+0x6D2B79F5|0;t=Math.imul(t^t>>>15,1|t);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const takt=()=>tav&&G.mode==='play'?PACE[1]:PACE[pace];
+const rnd=(a,b)=>a+R()*(b-a);
 const hash=n=>{const s=Math.sin(n*127.1)*43758.5;return s-Math.floor(s)};
 
 const RAMP=60; // så många klasar tills det är som svårast
-function addNode(){
+function addNode(){if(!G.tav)return byggNod();R=banslump;try{byggNod()}finally{R=Math.random}}
+function byggNod(){
   const k=G.made++,p=G.nodes[G.nodes.length-1],d=Math.min(1,k/RAMP),z=zon(k),r=58-20*d;
   let nx=0;
   if(p){do nx=rnd(-135,135);while(Math.abs(nx-p.bx)<45)}
-  const life=k?(7-3.6*d)*(z===2?.55:1)*(1+.1*lvl('bar')+(kraft('bar')?.15:0)):1e9;
-  const move=z===4?rnd(26,46):k>14&&z!==1&&Math.random()<.12+d*.3?rnd(18,42):0;
+  const life=k?(7-3.6*d)*(z===2?.55:1)*(1+.1*niv('bar')+(kraft('bar')?.15:0)):1e9;
+  const move=z===4?rnd(26,46):k>14&&z!==1&&R()<.12+d*.3?rnd(18,42):0;
   if(move)nx=Math.max(-105,Math.min(105,nx));
-  G.nodes.push({k,bx:nx,x:nx,y:p?p.y-(p.r+r+rnd(24,52+34*d)):0,r,move,ph:rnd(0,TAU),life,left:life,side:nx<0?-1:1});
-  if(p&&(k%10===0||Math.random()<.6)){
+  G.nodes.push({k,bx:nx,x:nx,y:p?p.y-(p.r+r+rnd(24,52+34*d)):0,r,move,ph:rnd(0,TAU)-(G.tav?G.k0*1.3:0),life,left:life,side:nx<0?-1:1});
+  if(p&&(k%10===0||R()<.6)){
     const n=G.nodes[G.nodes.length-1],dx=n.bx-p.bx,dy=n.y-p.y,D=Math.hypot(dx,dy),f=(D+p.r-r)/2/D;
     n.coin={x:p.bx+dx*f,y:p.y+dy*f,v:k%10?1:5};
   }
   if(k>1&&p.k%10){
-    if(!G.due){let q=Math.random();G.due=[3,2,1].find(t=>(q-=KIND[t].odds)<0)||0}
+    if(!G.due){let q=R();G.due=[3,2,1].find(t=>(q-=KIND[t].odds)<0)||0}
     const c=G.due&&place(G.nodes[G.nodes.length-3],p,G.nodes[G.nodes.length-1],G.due);
     if(c){p.coin={...c,v:KIND[G.due].v,kind:G.due};G.due=0} // annars nytt försök vid nästa klase
   }
@@ -424,7 +454,7 @@ function place(a,p,n,t){
   return spot;
 }
 function fresh(mode){
-  G={mode,seed:Math.random()*999,ving:vingar(),rad:0,prick:0,hok:0,nodes:[],made:0,cur:0,score:0,flow:0,top:0,hops:0,cam:0,turn:0,wall:walls(),earn:0,b:{st:'orbit',a:1,dir:1,x:0,y:0,vx:1,vy:0,trail:[]}};
+  G={mode,tav,rs:BANA,k0:clock,seed:tav?BANA:Math.random()*999,ving:vingar(),rad:0,prick:0,hok:0,nodes:[],made:0,cur:0,score:0,flow:0,top:0,hops:0,cam:0,turn:0,wall:walls(),earn:0,b:{st:'orbit',a:1,dir:1,x:0,y:0,vx:1,vy:0,trail:[]}};
   for(let i=0;i<7;i++)addNode();
   parts=[];pops=[];hud();
 }
@@ -474,7 +504,7 @@ function tap(){
   if(!$('topplista').hidden)return board(false);
   audio();
   if(G.mode==='start')return start();
-  if(G.mode==='dead'){if(clock-deadAt>($('radda').hidden||$('radda').disabled?.55:1.8))start();return}
+  if(G.mode==='dead'){if(G.tav)return;if(clock-deadAt>($('radda').hidden||$('radda').disabled?.55:1.8))start();return}
   const b=G.b;
   if(b.st==='fly'&&G.ving>0&&clock-b.ut>.1&&!b.ving){ // vingslag: sväng mot närmaste klase
     let m=null,av=1e9;for(const n of G.nodes)if(n.k>G.cur&&n.k<=G.cur+3){const q=Math.hypot(n.x-b.x,n.y-b.y);if(q<av){av=q;m=n}}
@@ -490,15 +520,16 @@ function tap(){
   b.vx=-Math.sin(b.a)*b.dir*v;b.vy=Math.cos(b.a)*b.dir*v;b.st='fly';b.quick=G.turn<=TAU;b.ut=clock;b.ving=0;b.stuts=0;b.ax=vind(G.cur);
   tone(620,.09,'sine',.1,900);
 }
-function start(){
+function start(tv){
+  tav=tv===true;
   fresh('play');cheatPanel(false);$('zon').hidden=$('panel').hidden=$('shop').hidden=$('kasino').hidden=$('topplista').hidden=true;
-  if(!cheating()){ // köpta fördelar och fågelns kraft
+  if(!cheating()&&!tav){ // köpta fördelar och fågelns kraft
     for(const[k,,p]of FORDEL)if(vald[k]&&money>=p){money-=p;G[k]=1}
     save('mynt',money);if(kraft('skydd'))G.skydd=1;
     G.flow=G.flyt?4:kraft('flyt')?2:0;hud();
   }
-  vald={};
-  if(cas.extra&&!cheating()){G.wall+=cas.extra;cas.extra=0;keep();hud()} // bonusstudsar från kasinot
+  if(!tav)vald={};
+  if(cas.extra&&!cheating()&&!tav){G.wall+=cas.extra;cas.extra=0;keep();hud()} // bonusstudsar från kasinot
   document.activeElement?.blur()}
 const PRICK=.2;
 function nyvarld(z){
@@ -512,7 +543,7 @@ function land(n){
   G.flow=cheats.flow?10:b.quick?Math.min(10,G.flow+1+skip):1;G.top=Math.max(G.top,G.flow);
   const off=Math.abs(px*b.vy-py*b.vx)/Math.hypot(b.vx,b.vy),prick=!b.ving&&off<n.r*PRICK,gammal=zon(G.cur0??0);
   G.prick=prick?G.prick+1:0;G.rad=b.quick?G.rad+1:0;
-  const pts=Math.round((G.flow+skip*5+(prick?Math.min(10,2+G.prick*2):0)+(b.stuts||0)*5)*PACE[pace][2]);G.score+=pts;
+  const pts=Math.round((G.flow+skip*5+(prick?Math.min(10,2+G.prick*2):0)+(b.stuts||0)*5)*takt()[2]);G.score+=pts;
   if(prick){pops.push({x:n.x,y:n.y+n.r+16,s:G.prick>1?'Mitt i prick ×'+G.prick:'Mitt i prick!',t:-.1});for(let i=0;i<10;i++){const a=i*TAU/10;parts.push({x:n.x,y:n.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,t:.25,c:'#ffd75e',r:3})}tone(1568+Math.min(5,G.prick)*110,.22,'sine',.12)}
   if(G.rad&&G.rad%10===0&&G.ving<vingar()){G.ving++;pops.push({x:n.x,y:n.y-n.r-62,s:'Nytt vingslag!',t:-.4});tone(660,.3,'triangle',.14,1320,.1)}
   if(zon(n.k)!==gammal)nyvarld(zon(n.k));G.cur0=n.k;G.hok=0;
@@ -529,21 +560,22 @@ function fall(why,slut){
   if(G.skydd&&!slut&&!G.cheat){ // fallskärmen löser ut
     G.skydd=0;ateruppta();pops.push({x:G.b.x,y:G.b.y-40,s:'Fallskärm!',t:-.5});return;
   }
-  const b=G.b;b.st='fall';b.vx*=-.25;b.vy=-120;G.mode='dead';deadAt=clock;if(!calm)shake=9;
+  const b=G.b;b.st='fall';b.vx*=-.25;b.vy=-120;G.mode='dead';deadAt=clock;$('zon').hidden=true;if(!calm)shake=9;
   tone(300,.45,'triangle',.18,70);
   for(let i=0;i<14;i++)parts.push({x:b.x,y:b.y,vx:rnd(-160,160),vy:rnd(-200,40),t:0,c:BIRDS[pick].belly,r:rnd(2,4)});
+  if(G.tav){tavlat(why);const g=G;setTimeout(()=>{if(G===g&&G.mode==='dead')$('panel').hidden=false},420);return}
   G.rekforut??=best;const old=best,rec=!G.cheat&&G.score>old;if(rec){best=G.score;save('best',best)}
   const won=BIRDS.filter(q=>q.at>old&&q.at<=best).pop();
   $('ttl').textContent=G.score+' poäng';
   $('msg').textContent=G.cheat?why+' Du fuskade, så rundan ger varken rekord eller mynt.':won?'Ny fågel: '+won.n+'!':rec?'Nytt rekord! Bästa flyt ×'+Math.max(1,G.top)+'.':
     !G.score?why+' Sikta med den prickade linjen.':G.score===old?'Exakt lika med rekordet.':why+' '+(old-G.score)+' poäng från rekordet.';
   if(!G.cheat){
-    const peng=Math.floor(G.score/5*(1+.5*lvl('peng')))-(G.peng||0);G.peng=(G.peng||0)+peng;money+=peng;save('mynt',money);purse();
+    const peng=Math.floor(G.score/5*(1+.5*niv('peng')))-(G.peng||0);G.peng=(G.peng||0)+peng;money+=peng;save('mynt',money);purse();
     if(G.earn+G.peng)$('msg').textContent+=' Du tjänade '+(G.earn+G.peng)+' mynt.';
   }
   if(G.slow&&!G.cheat&&G.score>topp.basta)$('msg').textContent='Rundan räknas inte på topplistan, för du flög på Lugn.'+(G.earn+G.peng?' Du tjänade '+(G.earn+G.peng)+' mynt.':'');
   raddvy();
-  $('go').textContent='Flyg igen';menu();
+  $('go').textContent='Flyg igen';if(!lista||lista==='dag')lista='topp';menu();toppvy();
   if(!G.cheat&&!G.slow&&G.score>topp.basta){topp.basta=G.score;save('topp',topp)}
   sync();
   const g=G;setTimeout(()=>{if(G===g&&G.mode==='dead'){if(!slut&&kanradda())erbjud();else $('panel').hidden=false}},420);
@@ -564,7 +596,7 @@ function ateruppta(){
   for(let i=0;i<22;i++)parts.push({x:G.b.x,y:n.y-n.r,vx:rnd(-170,170),vy:rnd(-200,40),t:0,c:i%2?'#fffaf3':'#f6cf2f',r:rnd(2,4.5)});
   [523,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.14,f,i*.08));
 }
-const kanradda=()=>{const p=RADDA[G.raddad||0];return G.mode==='dead'&&!G.cheat&&p&&G.score>=10&&money>=p?p:0};
+const kanradda=()=>{const p=RADDA[G.raddad||0];return G.mode==='dead'&&!G.tav&&!G.cheat&&p&&G.score>=10&&money>=p?p:0};
 /* erbjudandet direkt när man dör. Går det ut finns knappen kvar i menyn. */
 let radtid=0,radsek=0;
 const RADTID=7;
@@ -585,7 +617,7 @@ function erbjud(){
 }
 function erbjudslut(){$('raddning').hidden=true;radtid=0;if(G.mode==='dead'){$('panel').hidden=false;menu()}}
 function radbild(dt){
-  radtid-=dt/PACE[pace][1];const s=Math.ceil(radtid),c=$('fara').getContext('2d'),u=Math.max(0,radtid/RADTID),t=calm?0:clock/PACE[pace][1];
+  radtid-=dt/takt()[1];const s=Math.ceil(radtid),c=$('fara').getContext('2d'),u=Math.max(0,radtid/RADTID),t=calm?0:clock/takt()[1];
   if(s<radsek){radsek=s;if(s>0)tone(s<4?330:262,.09,'triangle',.12)}
   if(radtid<=0)return erbjudslut();
   c.clearRect(0,0,540,460);c.save();c.translate(270,232);c.lineCap='round';
@@ -600,14 +632,14 @@ function radbild(dt){
   c.restore();
 }
 function raddvy(){
-  const p=RADDA[G.raddad||0],b=$('radda');b.hidden=G.mode!=='dead'||G.cheat||!p||G.score<10;if(b.hidden)return;
+  const p=RADDA[G.raddad||0],b=$('radda');b.hidden=G.mode!=='dead'||G.tav||G.cheat||!p||G.score<10;if(b.hidden)return;
   b.disabled=money<p;b.innerHTML='Rädda rundan för '+p+' mynt<small>'+(money<p?'Du har bara '+money:'Fortsätt på '+G.score+' poäng'+(G.flow>1?' med flyt ×'+G.flow:''))+'</small>';
 }
 function rescue(){const b=G.b;b.st='orbit';b.a=-Math.PI/2;b.trail=[];G.turn=0;G.flow=0;hud();tone(300,.2,'triangle',.12,520)}
 function step(dt){
   const b=G.b;
   if(G.mode==='play'&&cheating())G.cheat=true;
-  if(G.mode==='play'&&PACE[pace][1]<1)G.slow=true; // räknas inte på topplistan
+  if(G.mode==='play'&&takt()[1]<1)G.slow=true; // räknas inte på topplistan
   for(const n of G.nodes)if(n.move)n.x=n.bx+Math.sin(clock*1.3+n.ph)*n.move;
   if(b.st==='orbit'){
     const n=node(G.cur),w=Math.min(5.2,(185+Math.min(G.hops,45)*2.2)/n.r)*dt;
@@ -625,7 +657,7 @@ function step(dt){
     }
   }else if(b.st==='fly'){
     b.vx+=(b.ax||0)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
-    if(!G.cheat)for(const m of G.nodes)if(m.coin&&m.k>G.cur&&Math.hypot(b.x-m.coin.x,b.y-m.coin.y)<26+14*lvl('magnet')+(kraft('magnet')?22:0))collect(m);
+    if(!G.cheat)for(const m of G.nodes)if(m.coin&&m.k>G.cur&&Math.hypot(b.x-m.coin.x,b.y-m.coin.y)<26+14*niv('magnet')+(kraft('magnet')?22:0))collect(m);
     const n=G.nodes.find(n=>n.k>G.cur&&Math.hypot(b.x-n.x,b.y-n.y)<=n.r+3);
     if(n)land(n);
     else if(Math.abs(b.x)>198){
@@ -776,12 +808,13 @@ function draw(){
   for(const f of flakes)dot(((f.x*W+Math.sin(clock*.7+f.r*9)*14)%W+W)%W,((f.y*H+clock*f.v-G.cam*.5)%H+H)%H,f.r,'#fffaf3');
   x.globalAlpha=1;
 }
-function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1000||0)*PACE[pace][1];last=ms;if(!$('kasino').hidden)return;if($('cheat').hidden||G.mode!=='play'){clock+=dt;step(dt)}draw();if(radtid>0)radbild(dt)}
+function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-last)/1000||0)*takt()[1];last=ms;if(!$('kasino').hidden)return;if($('cheat').hidden||G.mode!=='play'){clock+=dt;step(dt)}draw();if(radtid>0)radbild(dt)}
 
 /* meny */
 function menu(){
   [...$('fordel').children].forEach((b,i)=>{const[k,,p]=FORDEL[i],kvar=money-FORDEL.reduce((a,q)=>a+(q[0]!==k&&vald[q[0]]?q[2]:0),0);if(kvar<p)vald[k]=false;b.disabled=kvar<p;b.setAttribute('aria-pressed',!!vald[k])});
   fill();$('kantal').textContent=cas.spins||'';
+  tavvy();
   raddvy();
 }
 $('pace').innerHTML=PACE.map(q=>`<button>${q[0]}${q[2]>1?'<small>'+String(q[2]).replace('.',',')+'× poäng</small>':''}</button>`).join('');
@@ -1224,11 +1257,20 @@ const topp={id:Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>(v%36).t
 save('topp',topp);
 // engångsgåvor: [spelarens id, märke, mynt]
 for(const[id,m,n]of[['1ruysuiegzjs','gava-a',2000],['1ruysuiegzjs','gava-b',800]])if(topp.id===id&&!load(m,false)){save(m,true);money+=n;save('mynt',money)}
+const tidzon={timeZone:'Europe/Stockholm'};
+const dagnr=(t=Date.now())=>new Intl.DateTimeFormat('sv-SE',{...tidzon,year:'2-digit',month:'2-digit',day:'2-digit'}).format(t).replace(/\D/g,'');
+const kvarIdag=()=>{const[h,m]=new Intl.DateTimeFormat('sv-SE',{...tidzon,hour:'2-digit',minute:'2-digit',hour12:false}).format(Date.now()).split(':').map(Number),q=1440-h*60-m;return q>=60?Math.floor(q/60)+' h '+q%60+' min':q+' min'};
+let dag=load('dag',{d:'',n:0,bast:0,sk:''}),dagar=load('dagar',{}),lista=null; // dag = mina försök, dagar = allas resultat per dag
+function idag(){const d=dagnr();if(dag.d!==d&&!(G?.tav&&G.mode==='play')){dag={d,n:0,bast:0,sk:''};save('dag',dag)}return dag}
+const mittKort=topp.id.slice(0,5),kort=q=>q.dag?q.id.slice(7):q.id.slice(0,5);
+const dagslista=(d=dagnr())=>dagar[d]||[];
+const vinnare=()=>dagslista(dagnr(Date.now()-864e5))[0]||null; // gårdagens vinnare bär kronan
+const visad=()=>{const l=lista||(dagslista().length||idag().n?'dag':'topp');return l==='dag'?{dag:true,l:dagslista()}:{dag:false,l:rader}};
 let rader=load('rader',[]),toppfel='',synkar=false,igen=false;
 async function sync(){
   if(!DB)return;
   if(synkar){igen=true;return}
-  synkar=true;toppfel='';
+  synkar=true;toppfel='';const d=dag,d0=dagnr(),d1=dagnr(Date.now()-6e5);
   try{
     const vill=topp.namn+'|'+topp.basta;
     if(topp.namn&&topp.basta&&vill!==topp.skickat){
@@ -1236,41 +1278,104 @@ async function sync(){
       if(!s.ok)throw Error('nekad');
       topp.skickat=vill;save('topp',topp);
     }
+    const dvill=topp.namn+'|'+d.bast;
+    if(topp.namn&&d.bast&&dvill!==d.sk&&(d.d===d0||d.d===d1)){ // dagens resultat, tio minuters nåd efter midnatt
+      const s=await fetch(DB+'/topp/d'+d.d+mittKort+'.json',{method:'PUT',body:JSON.stringify({namn:topp.namn,poang:d.bast,tid:{'.sv':'timestamp'}})});
+      if(!s.ok)throw Error('nekad');
+      d.sk=dvill;if(d===dag)save('dag',dag);
+    }
     const s=await fetch(DB+'/topp.json');if(!s.ok)throw Error('nekad');
-    rader=Object.entries(await s.json()||{}).map(([id,q])=>({id,namn:String(q.namn),poang:+q.poang||0,tid:+q.tid||0})).sort((a,b)=>b.poang-a.poang||a.tid-b.tid);save('rader',rader.slice(0,50));
+    const alla=Object.entries(await s.json()||{}).map(([id,q])=>({id,namn:String(q.namn),poang:+q.poang||0,tid:+q.tid||0,dag:/^d\d{6}/.test(id)})).sort((a,b)=>b.poang-a.poang||a.tid-b.tid);
+    rader=alla.filter(q=>!q.dag);save('rader',rader.slice(0,50));
+    dagar={};for(const q of alla)if(q.dag)(dagar[q.id.slice(1,7)]??=[]).push(q);
+    save('dagar',Object.fromEntries(Object.entries(dagar).sort().slice(-3)));prisutdelning();
   }catch(e){toppfel=e.message==='nekad'?'Topplistan svarar inte som den ska just nu.':'Ingen kontakt. Ditt rekord skickas när du har nät.'}
   synkar=false;toppvy();
   if(igen){igen=false;sync()}
 }
 function toppvy(){
-  const i=rader.findIndex(q=>q.id===topp.id),jag=rader[i],fore=rader[i-1],efter=rader[1];
-  $('toppknapp').hidden=$('pall').hidden=!DB;$('toppknapp').className=topp.namn?'':'ropa';
-  const text=(!topp.namn?'skriv ditt namn på listan':!jag?(topp.basta?'ditt rekord väntar på nät':'spela en runda så är du med'):
-    i?'plats '+(i+1)+', '+(fore.poang-jag.poang)+' poäng efter '+fore.namn:efter?'du leder med '+(jag.poang-efter.poang)+' poäng':'du är först på listan');
+  const v=visad(),L=v.l,i=L.findIndex(q=>kort(q)===mittKort),jag=L[i],fore=L[i-1],efter=L[1],pott=tal(L.length*POTT)+' mynt';
+  $('toppknapp').hidden=$('pall').hidden=$('val1').hidden=!DB;$('toppknapp').className=topp.namn?'':'ropa';
+  for(const e of[$('val1'),$('val2')])[...e.children].forEach((b,n)=>b.setAttribute('aria-pressed',v.dag===!!n));
+  const text=!topp.namn?'skriv ditt namn på listan':
+    v.dag?!L.length?'ingen har tävlat i dag än':!jag?(dag.bast?'ditt resultat väntar på nät':'potten är '+pott+', tävla du också'):i?'plats '+(i+1)+', '+(fore.poang-jag.poang)+' poäng efter '+fore.namn:'du leder'+(efter?' med '+(jag.poang-efter.poang):'')+', potten är '+pott:
+    !jag?(topp.basta?'ditt rekord väntar på nät':'spela en runda så är du med'):i?'plats '+(i+1)+', '+(fore.poang-jag.poang)+' poäng efter '+fore.namn:efter?'du leder med '+(jag.poang-efter.poang)+' poäng':'du är först på listan';
   $('toppknapp').textContent=text[0].toUpperCase()+text.slice(1);
   pallen();
-  $('rader').replaceChildren(...rader.slice(0,10).map((q,n)=>{
-    const l=document.createElement('li');if(q.id===topp.id)l.className='jag';
+  $('rader').replaceChildren(...L.slice(0,10).map((q,n)=>{
+    const l=document.createElement('li');if(kort(q)===mittKort)l.className='jag';
     l.append(...[n+1,q.namn,q.poang].map(t=>{const e=document.createElement('span');e.textContent=t;return e}));return l}));
-  $('toppmsg').textContent=toppfel||(rader.length?'':'Ingen är med än.');
+  const m=vinnare();
+  $('toppmsg').textContent=toppfel||(v.dag?(L.length?'Potten är '+pott+'. ':'Ingen har tävlat i dag än. ')+'Slutar om '+kvarIdag()+'.'+(m?' I går vann '+m.namn+' med '+m.poang+'.':''):L.length?'':'Ingen är med än.');
+  $('toppregler').textContent=v.dag?'Alla flyger samma bana på Normal, utan köp, krafter och räddningar. Tre försök om dagen, det bästa räknas. Bäst vid midnatt vinner potten, '+POTT+' mynt per deltagare, och bär kronan nästa dag.':'Fusk och Lugn hastighet räknas inte. Kronan bärs av den som vann gårdagens tävling.';
+  $('delab').hidden=!v.dag||!dag.bast;tavvy();
+  if(visaVinst.sen&&G.mode!=='play'){const q=visaVinst.sen;visaVinst.sen=null;setTimeout(()=>visaVinst(...q),900)}
+  if(G.mode==='start'&&topp.basta)$('msg').textContent=(m?'I går vann '+(kort(m)===mittKort?'du':m.namn)+'. '+kvarIdag()+' kvar i dag.':'Dagens tävling slutar om '+kvarIdag()+'.');
 }
-// prispall: fågel på björkstubbe, etta i mitten
+// prispall: fågel på björkstubbe, etta i mitten, krona på gårdagens vinnare
 function pallen(){
+  const L=visad().l,m=vinnare();
   $('pall').replaceChildren(...[1,0,2].map(n=>{
-    const q=rader[n],min=q&&q.id===topp.id,e=document.createElement('span'),st=document.createElement('span'),namn=document.createElement('i'),po=document.createElement('b'),c=document.createElement('canvas');
+    const q=L[n],min=q&&kort(q)===mittKort,kr=q&&(m?kort(q)===kort(m):n===0),e=document.createElement('span'),st=document.createElement('span'),namn=document.createElement('i'),po=document.createElement('b'),c=document.createElement('canvas');
     e.className='p'+(n+1)+(min?' jag':'')+(q?'':' tom');st.className='stam';c.width=220;c.height=132;
     namn.textContent=q?q.namn:'Ledig plats';po.textContent=q?q.poang:n+1;st.append(namn,po);e.append(c,st);
-    if(q)bird(c.getContext('2d'),108,92,1,0,min?pick:n,.1,2.7,min?{hals:wear.hals,huvud:n?wear.huvud:'krona'}:n?null:{huvud:'krona'});
+    if(q)bird(c.getContext('2d'),108,92,1,0,min?pick:n,.1,2.7,min?{hals:wear.hals,huvud:kr?'krona':wear.huvud}:kr?{huvud:'krona'}:null);
     return e}));
-  $('pall').setAttribute('aria-label','Topplista. '+(rader.slice(0,3).map((q,n)=>(n+1)+': '+q.namn+' '+q.poang).join(', ')||'Ingen är med än')+'. Visa hela listan');
+  $('pall').setAttribute('aria-label',(visad().dag?'Dagens tävling. ':'Topplista. ')+(L.slice(0,3).map((q,n)=>(n+1)+': '+q.namn+' '+q.poang).join(', ')||'Ingen är med än')+'. Visa hela listan');
 }
+for(const e of[$('val1'),$('val2')])[...e.children].forEach((b,n)=>b.onclick=()=>{lista=n?'dag':'topp';toppvy()});
+/* tävlingsknappen, slutet på ett försök, delning och pris */
+function tavvy(){
+  const d=idag(),kvar=FORSOK-d.n,b=$('tavla'),f=cheating();b.hidden=!DB;b.disabled=f||kvar<=0;
+  b.innerHTML='Tävla<small>'+(f?'fusk är på':kvar>0?kvar+' försök kvar':'nya försök om '+kvarIdag())+'</small>';
+  $('dela').hidden=!(G.mode==='dead'&&G.tav&&d.bast);
+}
+$('tavla').onclick=()=>{
+  audio();const d=idag();if(cheating()||d.n>=FORSOK||G.mode==='play')return tavvy();
+  if(!topp.namn){lista='dag';board(true);$('namn').focus();return}
+  d.n++;save('dag',d);lista='dag';start(true); // försöket räknas från start
+  const e=$('zon');e.children[0].textContent='Försök '+d.n+' av '+FORSOK;e.children[1].textContent=dagslista()[0]&&kort(dagslista()[0])!==mittKort?'Slå '+dagslista()[0].namn+', '+dagslista()[0].poang+' poäng':d.bast?'Ditt bästa i dag är '+d.bast:'Samma bana för alla';
+  e.hidden=true;void e.offsetWidth;e.hidden=false;clearTimeout(nyvarld.t);nyvarld.t=setTimeout(()=>{e.hidden=true},2800);
+};
+function tavlat(why){
+  const d=dag,forut=d.bast,etta=dagslista()[0];
+  if(!G.cheat){
+    if(G.score>d.bast)d.bast=G.score;save('dag',d);
+    const peng=Math.floor(G.score/5);G.peng=peng;money+=peng;save('mynt',money);purse();
+  }
+  $('ttl').textContent=G.score+' poäng';const kvar=FORSOK-d.n;
+  $('msg').textContent=(G.cheat?why+' Du fuskade, så försöket räknas inte.':!G.score?why:G.score>forut?(etta&&kort(etta)!==mittKort&&G.score>etta.poang?'Du gick om '+etta.namn+'!':forut?'Ditt bästa i dag!':'Resultatet är inne.'):why+' Ditt bästa i dag är '+d.bast+'.')+(kvar?' '+kvar+' försök kvar.':' Inga försök kvar i dag.');
+  lista='dag';$('go').textContent='Flyg';sync();menu();toppvy();
+}
+async function dela(e){
+  const b=e.currentTarget,gammal=b.textContent,datum=new Date().toLocaleDateString('sv-SE',{...tidzon,day:'numeric',month:'long'}),plats=dagslista().findIndex(q=>kort(q)===mittKort)+1;
+  const t='Domherren '+datum+': '+dag.bast+' poäng'+(plats===1?', jag leder':'')+'. Slå det!',url='https://korre23.github.io/domherren/';
+  try{if(navigator.share)await navigator.share({text:t,url});else{await navigator.clipboard.writeText(t+' '+url);b.textContent='Kopierat, klistra in i chatten';setTimeout(()=>{b.textContent=gammal},2200)}}
+  catch(x){if(x.name!=='AbortError'){b.textContent='Det gick inte att dela';setTimeout(()=>{b.textContent=gammal},2200)}}
+}
+$('dela').onclick=$('delab').onclick=dela;
+function prisutdelning(){
+  const vunna=load('vunna',[]),d0=dagnr();let n=0,ant=0,sist=null;
+  for(const[d,l]of Object.entries(dagar))if(d<d0&&kort(l[0])===mittKort&&!vunna.includes(d)){vunna.push(d);n+=l.length*POTT;ant++;sist=l}
+  if(!n)return;
+  save('vunna',vunna.slice(-60));money+=n;save('mynt',money);
+  if(G.mode!=='play'){visaVinst(n,ant,sist);purse()}else visaVinst.sen=[n,ant,sist];
+}
+function visaVinst(n,ant,l){
+  const e=$('vinstkort'),c=e.querySelector('canvas').getContext('2d');c.clearRect(0,0,420,300);
+  c.fillStyle='#ffe38a';for(let j=0;j<12;j+=2){c.beginPath();c.moveTo(210,165);c.arc(210,165,250,j*TAU/12,(j+1)*TAU/12);c.fill()}
+  bird(c,200,185,1,0,pick,.3,5.4,{hals:wear.hals,huvud:'krona'});
+  e.querySelector('p').textContent=(ant>1?'Du vann '+ant+' tävlingar.':'Du vann tävlingen med '+l[0].poang+' poäng'+(l[1]?', före '+l[1].namn:'')+'.')+' Potten på '+tal(n)+' mynt är din, och kronan bär du hela dagen.';
+  e.hidden=false;[523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,'triangle',.14,f,i*.1));
+}
+$('vinstkort').querySelector('button').onclick=()=>{audio();$('vinstkort').hidden=true;tone(988,.12);tone(1319,.3,'triangle',.16,1319,.1);hud();menu()};
 function board(open){$('topplista').hidden=!open;$('panel').hidden=open;if(open){cheatPanel(false);$('namn').value=topp.namn;toppvy();sync()}}
 $('pall').onclick=$('toppknapp').onclick=e=>{board(true);if(!e.detail)$('toppback').focus()};
 $('toppback').onclick=e=>{board(false);if(!e.detail)$('toppknapp').focus()};
 $('namnform').onsubmit=e=>{e.preventDefault();const n=$('namn').value.trim().slice(0,12);if(!n)return;topp.namn=n;save('topp',topp);$('namn').value=n;$('namn').blur();toppvy();sync()};
 addEventListener('online',sync);
 /* håll listan färsk och säg till när en ny version ligger ute */
-const VER='20261225104707';
+const VER='20261225112614';
 async function nytt(){
   if(G.mode==='play'||document.hidden)return;
   sync();
@@ -1300,7 +1405,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 addEventListener('pointerup',audio);
 addEventListener('keydown',e=>{if(e.code==='Escape'&&radtid>0)return erbjudslut();if(e.code==='Escape'&&$('cheat').hidden&&!$('shop').hidden)return shop(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('kasino').hidden)return casino(false);if(e.code==='Escape'&&$('cheat').hidden&&!$('topplista').hidden)return board(false);if(e.code==='Escape'&&!$('cheat').hidden)return cheatPanel(false);if(e.repeat||!['Space','Enter','ArrowUp'].includes(e.code)||e.target.closest?.('button,input'))return;e.preventDefault();tap()});
 addEventListener('resize',size);
-function boot(d){size();fresh('start');if(d?.G?.mode==='play'){G=d.G;G.wall??=walls();G.earn??=0;hud();$('panel').hidden=true}menu();paces();snd();toppvy();sync();requestAnimationFrame(loop)}
+function boot(d){size();fresh('start');if(d?.G?.mode==='play'){G=d.G;tav=!!G.tav;G.wall??=walls();G.earn??=0;hud();$('panel').hidden=true}menu();paces();snd();toppvy();sync();requestAnimationFrame(loop)}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({G}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
